@@ -1,0 +1,39 @@
+name: Import site files
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack approved site zip
+        run: |
+          curl -fsSL --retry 5 -o /tmp/site.zip https://tmpfiles.org/dl/wpexApH2Fi2B/biz-lift-site.zip
+          python3 - <<'EOF'
+          import zipfile, os
+          z = zipfile.ZipFile('/tmp/site.zip')
+          names = [n for n in z.namelist() if not n.endswith('/')]
+          assert len(names) >= 25, names
+          for n in names:
+              assert n.startswith('site/'), n
+              rel = n[len('site/'):]
+              d = os.path.dirname(rel)
+              if d:
+                  os.makedirs(d, exist_ok=True)
+              with open(rel, 'wb') as f:
+                  f.write(z.read(n))
+          with open('CNAME', 'w') as f:
+              f.write('bizliftaisolutions.ie\n')
+          print('extracted', len(names), 'files')
+          EOF
+      - name: Commit site files to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- ':!.github'
+          git commit -m "Publish Biz Lift site files" || true
+          git push
