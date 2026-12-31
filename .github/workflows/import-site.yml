@@ -12,7 +12,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and unpack approved site zip
         run: |
-          curl -fsSL --retry 5 -o /tmp/site.zip https://tmpfiles.org/dl/wpexApH2Fi2B/biz-lift-site.zip
+          set -euo pipefail
+          page=$(curl -fsSL --retry 5 https://tmpfiles.org/wpexApH2Fi2B/biz-lift-site.zip)
+          link=$(printf '%s' "$page" | grep -oE 'https://tmpfiles\.org/dl/[A-Za-z0-9./_-]+biz-lift-site\.zip' | head -1)
+          echo "link: $link"
+          curl -fsSL --retry 5 -o /tmp/site.zip "$link"
+          echo "e3782060113fe393d7ecec856323279b3a610ab469e4975abd3b9352c7485ee2  /tmp/site.zip" | sha256sum -c -
           python3 - <<'EOF'
           import zipfile, os
           z = zipfile.ZipFile('/tmp/site.zip')
