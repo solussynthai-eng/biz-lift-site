@@ -1,0 +1,40 @@
+name: add-videos-page
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write videos page and add the Videos links
+        run: |
+          mkdir -p videos
+          printf '%s' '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' | base64 -d | gunzip > videos/index.html
+          python3 - <<'PY'
+          jobs = [('index.html', '      <a href="offers.html">Offers</a>\n'), ('offers.html', '      <a href="offers.html" aria-current="page">Offers</a>\n')]
+          for path, anchor in jobs:
+              s = open(path, encoding='utf-8').read()
+              assert s.count(anchor) == 1, (path, s.count(anchor))
+              link = '      <a href="videos/">Videos</a>\n'
+              assert link not in s
+              s = s.replace(anchor, anchor + link)
+              open(path, 'w', encoding='utf-8').write(s)
+              print('patched', path)
+          PY
+          ls -la videos/index.html
+          python3 -c "import hashlib; d=open('videos/index.html','rb').read(); print(len(d), hashlib.sha256(d).hexdigest())"
+      - name: Commit page and remove this workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/index.html index.html offers.html
+          git rm -f .github/workflows/add-videos-page.yml
+          git commit -m "Add Videos page and Videos links on home and offers pages"
+          for i in 1 2 3 4; do
+            if git push origin HEAD:main; then break; fi
+            sleep 5
+            git pull --rebase origin main || true
+          done
+          git log --oneline -3
