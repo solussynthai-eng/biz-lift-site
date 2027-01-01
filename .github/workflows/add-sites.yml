@@ -1,0 +1,84 @@
+name: Add one-page and Bua Studio folders
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch one-page files
+        run: |
+          mkdir -p one-page
+          curl -fsSL "https://raw.githubusercontent.com/solussynthai-eng/biz-lift-site/one-page-preview/one-page/index.html" -o one-page/index.html
+          curl -fsSL "https://raw.githubusercontent.com/solussynthai-eng/biz-lift-site/one-page-preview/one-page/one-page.css" -o one-page/one-page.css
+      - name: Build Bua Studio folder
+        run: |
+          base64 -d <<'B64' | gunzip > /tmp/add_sites.py
+          H4sICNfjN2sCA2NpX2FkZF9zaXRlcy5weQC9Gmtz3LbxO38FSn0QYJ14lt10MorPnrijTDNNYo9s
+          Tzuju1x5JKijxCMZANTDtv57dxcgCd7xZLudVjPOkcC+sdgXc/CnaaPVdJWXU1nesPrerKvyeRCG
+          4V+r+p6ZtWSvm5i9M02aV6xW8iaXtywvTcVWTXysaX3KbnOzZlN/pY7NWrO4TFlZscNMSXkYAdUg
+          39SVMqzSE6bkhOl7eDD5Bh4bVRT5Kqpjpfs3Jf9opDZBpqoNS6oyaZSSpYmyxjRKaubIvV8rGadv
+          q6o4u5NJYyoVBK9/fHfGZixcG1Pr06kn3bGSqdT5ZXnsFDqukqerj9+1rxGKu2qyLNK5kWHw5sN7
+          JNQTCIO352c//fxPXJ36y7+d/WP5tzfv3g/45h+LPDNxrquiMXlV6igHoom5A6ihmpHWRZSAKkYu
+          U5nFTWGWoLSRd4aLIIAllkmTrDlaV5wGDP4AdZfOuf3lZIMjOowJW4OJpNKzT+EHLdXxj5dgyPCU
+          hb9WH/OiiKffRU8ZR43B0PW9CB8EMShibYDDb1Up6T2rFFuCCzAVl5eS/9nJgX9G3fcv+Ed+sSUb
+          vFa1LDm826OvGjP7y9MJc5rOwDKCxZqpIS2rLBw7cI7wuLkAH4qcVtGlNDwkEqU5Nve1DCcsDEVH
+          Qt4lsjbsjH7gFJCDHHJwmsrBIkoY6ULKmj+z1BQcpWTnTYlbZ0pVimchnQvL4ryQKfuEBn84ZZ+Q
+          4gMIEWgpS9AQ5QIOnx4m8C/Qm7iegC1n7lTDKVofFqO7TQFYgJTC5kU4DRdwihfcvyJoR3rghYiQ
+          H4NzAUhBB1TQAckoy8s0LgquwhdFlbzkF7+/WByJF1N8AQOhBFEqkyqVPGxMdvw9Wk3JuogTGQqx
+          CAIls6VCoYFaUm1qUJCrQ/7qFK5c9lmr5HOcoD0/15U2Un1OYwP3AZbpQZZpXUG4ELMQeIfAOzwE
+          xVSipRkhazcGsInWoOkILKzOOb8I54eLV4JPL34X+Hgk5idzAXhXWhs1goYI/1ogPD7M9eKJsEuH
+          7oaVldosgTi/cZ59AyRuIqCW19x6QI5QBjbA0rgTK6PR1TkPD9CAG3ADU53io5EF/aI16OEqvol1
+          ArQMvbZRon12j/Bf4V0s5/fdHWwF8Hnj2e/HqK0SdZEbK+SJuHi6aBdetQuBh1ujekSA7JLmOqlu
+          pOJ4SSfsGjzL8cuqpkRHhaPrDYT7bEZxEJy5Fwy9c2O9Ex2LPBS83pIVwwuJQnfHsYkuVdXU/ESI
+          ARDwqncjBckUxWnKa7HLu3PAR9kjOFwxgxg999Zmk1Dssh1IjLit37RYLEQzix3EcS1GNZGFb164
+          H2PW7a7Ntxv42X9m4KFYV6NStZfy/3bqzpVpPQgg7aR5eQn0ixyyY5onUElAZXEt7zXHaAtMHEwU
+          1/gEtyrW4Cp6mm8up9Xl8bqCdHBVX0J4ruNLqEAgPi8CC2Ofb9cQaJgjY0VcxZgcYLe2PoWmGDJ3
+          4IL0oruNXgpJw97IXvCLhR8AiHBvhhWkxeugS7y7VRHfxHfL20pdYx3wPWVZeecHDQ0lh27tI+8i
+          yA+cktPE8nKnQFpMGMeohmlNoLgfwc8JaNIS8g6W9HI6Dc8Nc3ZeNn3WRZCLegFSIPlumZKnXU+M
+          TzdEH5pSmCHPN1vuhMfUHmc99KL2sIEA7mqoJWXKu0iH/B9JjxMX3AQ7ptiHggvPT+lGWOnwlo4K
+          998KgIQf598nnP+NBFePCaC3Six7UbzTsLdoCasugdC7S8V1syryZInVjV/yoi9hwQPa8JCy5Ujm
+          cxX6Ee76WJGyEZlKJaDQ8d9PYQetJzoG6soIebuMVxprNidc3dfpWxUcwlgQVGvGar+gG6iMoXXq
+          RVbg4nB29KXT/0qNR8g8onRP2Ss/LKIYo0lG2fWHPUxpH3oC7DnaduqoBe6MEUEz4XcbiHAExnkV
+          Ihm72wNnKr7cQGOwC39g4VsA/1ABJAjgCEeKSK+ntK3fHHo6rCnnGmrJFy/FfA515SsoKVcyhgA3
+          QuKFvZMXv79cHEE5MusqQbCpyZN5lBRVk2ZFrGReQrO6NnqO6Fi4Lp6EiPfk5Vw/eTG1hPAZS9if
+          zs/Olucffjl7h9mC9AFu2NEyRXValbFkja2bPpyww501MWlx5qsT1uPNVwh+Yl8GUFAh7sDh2jak
+          UfGNhMZEW2j0GvDG50/Z9QYFWKn4HlF7sLxMiiaFHmgb9DWC9oSJnEP7AtUxSh0fX9a108nhwSnE
+          LRzZDQE6+XwgCpt6jNQoDSvJcGtcM4RBrDGu2yj7rPBFiy6c/1jv4Z7Hwu3DvB79jF23rIWrjmmR
+          MnvveAsbASl2LFEev8pDNHW3hXX2zhsiACxelrtINytexJtVGrMNIczg3ykoKeuL05NF1EAWURwj
+          E66cnC6ofGorxqeCgHLdgmH0QcgJsRjUh7gAd92Mdox8vvradhey4r1Uo+2voJ72ieCh6Dvg/Rzb
+          TniIRnZV8lZB7bwEulKVcTFoVvd1hjutKrWYOznvxllFw7liTATJ+FbbiJOIMFyAdZ8tqPw6oLri
+          xtqX3/RjF0fAxlh6AXD6JdDQZhMK1QjWZToM4tQg6kFSRplaYEXTMr957QA7epQK+kTQdrVeTYFU
+          RAvkZLQ2hrtV6gybEKzwfP917tnFdfJSrEJ6p3IgNnUMvPi0KwvCnRSCU0GQwet4qAAIhRijbR1n
+          i7iHejTuJl6PByDt2/MBC7q7WOHxjecg2MzqvgHZ1x8/298fr3IisKcr3u7uCBrnx/gALfNus+c2
+          yBtGVHXbWwU/atH1diyMruB6EqhXtjpPGVgTy0wLTCSG1vNPZniz6YDImCNRZztAbrse1Pa+57XD
+          T0v0CwOwCevdAiH5oScxaeRfhHG3ILBDpDUq3tWYdLgSufaAH4ZTWf7R5Or+WMlE5jcyDTEN+UPz
+          HYgpTv0C8IBKUxkMETzNFX/z4X0b4uzMX68bkxe0Yh8jtTFoS4QMAHkTX0vA1HYhcD0rxmVqRG2j
+          gy1LhFNXzduBW2KoxbTdZvDlJlNBEoZwk5cpNMwOArtdW6vbWFdHW5W0Bz2oSWed2uRsIDpmvqJ3
+          TjfiBsCtGDXSqQkxUnbv41JHRS+j2G2w97WwYwKh547KE8lysPBtveoYq6tv57TdlPZku4GD7z6t
+          qeCljDeSgwEhXsq7XJtldT17rxop+qELfdsAEIgXt6uQRiyZNwmLKFJxx3JbSLR2rqHeN3GZdFAT
+          jBSufnFL4M8H7Bj+GFSbeWa/1K2avDAQlYtUKtoMMqgnXNBG90/xcwMk9hKNC2rdxsW1d7EQJMOt
+          zBvREIk2Yg68BqllwoWFIi+vl2QTDW19GxLwYtQXBVjEtYfg+1Cn9QXFcAjdTaCTmAbKj1yFtkfr
+          YgTKyRGP0ubW+oAQAk0G9xWVqFW1KiAM9NaypkD1B6VVBoeWtuN+i4+5Aa8H5Qg9mNwPplt08dA/
+          MvAfPPm8vJy1Z+++abWsMMzLWOFnIcwQWGC4+tvLyU7m9ng60Ex0dDxxnbQeAUgMpLAX8b35fD+l
+          /foPPo9UwK6SxQxgxOLrhvJbJQTJe4SD1L2j9S9P7Rf9EGNgHBql7bfNs722GSbi7TxsOoZ+3HnM
+          8iNTckcDQRoEQfTBcBU9s0HPb4bfo0Y+RR1sfWvyP0HZz1RCfGFE2zLcHQDZMRHdQYTww0KzPeff
+          9t7GxRPMnm6vD0zULbbLF6fP/YqwVuBhPHx7/ub1L2e/gh5uzKvvdQTMDVg3sDBZ+Obv+F1Wlm7Q
+          +GDHYRO7ZseTsGgf3CrFAFik3x/6/6HhBxYX+KHVFp2kq4ZQTRMF9sna4wGMEfwb5PHmm2YhAAA=
+          B64
+          python3 /tmp/add_sites.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/add-sites.yml
+          git add one-page bua-studio
+          git commit -m "Add one-page home version and Bua Studio site under /bua-studio/"
+          git push origin HEAD:main
