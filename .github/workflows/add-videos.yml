@@ -1,0 +1,105 @@
+name: add-videos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Fetch source videos from Gofile
+        run: |
+          cat > /tmp/gv.mjs <<'NODEEOF'
+          import fs from 'fs';
+          import vm from 'vm';
+
+          const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36';
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+          async function jfetch(url, opts = {}) {
+            const r = await fetch(url, opts);
+            const t = await r.text();
+            try { return JSON.parse(t); } catch { return { status: 'http' + r.status, raw: t.slice(0, 200) }; }
+          }
+
+          let token = null;
+          for (let i = 0; i < 8 && !token; i++) {
+            const j = await jfetch('https://api.gofile.io/accounts', { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': UA, 'Origin': 'https://gofile.io', 'Referer': 'https://gofile.io/' }, body: '{}' });
+            if (j.status === 'ok') token = j.data.token;
+            else { console.log('account not ready:', j.status); await sleep(15000); }
+          }
+          if (!token) throw new Error('could not create gofile account');
+
+          const wtjs = await (await fetch('https://gofile.io/js/wt.obf.js', { headers: { 'User-Agent': UA } })).text();
+          const ctx = { console, Date, Math, TextEncoder, TextDecoder, atob, btoa, crypto: globalThis.crypto, performance: globalThis.performance, navigator: { userAgent: UA, language: 'en-IE', platform: 'Win32' }, location: { hostname: 'gofile.io', href: 'https://gofile.io/d/x', protocol: 'https:' }, document: { cookie: '', addEventListener() {}, createElement() { return {}; } }, window: {}, self: {}, setTimeout, clearTimeout };
+          ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx;
+          vm.createContext(ctx);
+          vm.runInContext(wtjs, ctx, { timeout: 10000 });
+
+          const jobs = [
+            { key: 'wide', code: 'B4qcY1Nm', name: 'BizLift-Promo-Wide-2027-Cinematic-1920x1080.mp4' },
+            { key: 'phone', code: 'is7Atwca', name: 'BizLift-Promo-Phone-2027-Cinematic-1080x1920.mp4' },
+            { key: 'sample', code: 'EPYEbtHG', name: 'Biz-Lift-Lesson-Sample.mp4' },
+          ];
+          fs.mkdirSync('/tmp/dl', { recursive: true });
+          for (const job of jobs) {
+            let link = null;
+            for (let i = 0; i < 10 && !link; i++) {
+              const wt = await ctx.generateWT(token);
+              const j = await jfetch('https://api.gofile.io/contents/' + job.code + '?page=1&pageSize=100&sortField=name&sortDirection=1', { headers: { 'Authorization': 'Bearer ' + token, 'X-Website-Token': wt, 'X-BL': 'en-IE', 'User-Agent': UA, 'Origin': 'https://gofile.io', 'Referer': 'https://gofile.io/' } });
+              if (j.status === 'ok' && j.data && j.data.children) {
+                const kids = Object.values(j.data.children);
+                if (kids.length) link = kids[0].link;
+              } else { console.log(job.key, 'waiting:', j.status); await sleep(20000); }
+            }
+            if (!link) throw new Error('no link for ' + job.key);
+            let ok = false;
+            for (let i = 0; i < 4 && !ok; i++) {
+              const res = await fetch(link, { headers: { 'Authorization': 'Bearer ' + token, 'User-Agent': UA, 'Referer': 'https://gofile.io/' } });
+              if (res.ok) {
+                const buf = Buffer.from(await res.arrayBuffer());
+                fs.writeFileSync('/tmp/dl/' + job.key + '.mp4', buf);
+                console.log(job.key, 'downloaded', buf.length);
+                ok = true;
+              } else { console.log(job.key, 'download status', res.status); await sleep(10000); }
+            }
+            if (!ok) throw new Error('download failed for ' + job.key);
+          }
+          NODEEOF
+          node /tmp/gv.mjs
+          ls -la /tmp/dl
+          md5sum /tmp/dl/*.mp4
+      - name: Build web copies and posters
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -y
+            sudo apt-get install -y ffmpeg
+          fi
+          mkdir -p videos/media videos/files
+          cp /tmp/dl/wide.mp4 videos/files/BizLift-Promo-Wide-2027-Cinematic-1920x1080.mp4
+          cp /tmp/dl/phone.mp4 videos/files/BizLift-Promo-Phone-2027-Cinematic-1080x1920.mp4
+          cp /tmp/dl/sample.mp4 videos/media/sample-seo-audit.mp4
+          ffmpeg -y -v error -i /tmp/dl/wide.mp4 -vf "scale=1280:720:flags=lanczos" -c:v libx264 -profile:v main -level 3.1 -preset slow -crf 22 -maxrate 2600k -bufsize 5200k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart -map_metadata -1 videos/media/promo-wide.mp4
+          ffmpeg -y -v error -i /tmp/dl/phone.mp4 -vf "scale=720:1280:flags=lanczos" -c:v libx264 -profile:v main -level 3.1 -preset slow -crf 22 -maxrate 2600k -bufsize 5200k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart -map_metadata -1 videos/media/promo-phone.mp4
+          ffmpeg -y -v error -ss 2 -i /tmp/dl/wide.mp4 -frames:v 1 -vf "scale=1280:720" -q:v 4 videos/media/poster-wide.jpg
+          ffmpeg -y -v error -ss 2 -i /tmp/dl/phone.mp4 -frames:v 1 -vf "scale=720:1280" -q:v 4 videos/media/poster-phone.jpg
+          ffmpeg -y -v error -ss 2 -i /tmp/dl/sample.mp4 -frames:v 1 -vf "scale=1280:720" -q:v 4 videos/media/poster-sample.jpg
+          ls -la videos/media videos/files
+          md5sum videos/media/* videos/files/*
+      - name: Commit videos and remove this workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos
+          git rm -f .github/workflows/add-videos.yml
+          git commit -m "Add videos page media and original download files"
+          for i in 1 2 3 4; do
+            if git push origin HEAD:main; then break; fi
+            sleep 5
+            git pull --rebase origin main || true
+          done
+          git log --oneline -3
