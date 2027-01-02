@@ -27,7 +27,7 @@ def add(ok: bool, text: str) -> None:
     results.append((bool(ok), text))
 
 
-def req(url: str, method: str = "GET", body: dict | None = None, headers: dict | None = None, timeout: int = 25):
+def req(url: str, method: str = "GET", body: dict | None = None, headers: dict | None = None, timeout: int = 25, follow: bool = True):
     h = {"User-Agent": UA, "Accept": "application/json,text/html;q=0.9,*/*;q=0.8"}
     data = None
     if body is not None:
@@ -36,8 +36,9 @@ def req(url: str, method: str = "GET", body: dict | None = None, headers: dict |
     if headers:
         h.update(headers)
     r = urllib.request.Request(url, data=data, headers=h, method=method)
+    opener = urllib.request.build_opener() if follow else urllib.request.build_opener(NoRedirect())
     try:
-        with urllib.request.urlopen(r, timeout=timeout) as resp:
+        with opener.open(r, timeout=timeout) as resp:
             raw = resp.read(200000).decode("utf-8", "replace")
             return resp.status, raw, {k.lower(): v for k, v in resp.headers.items()}
     except urllib.error.HTTPError as e:
@@ -45,6 +46,11 @@ def req(url: str, method: str = "GET", body: dict | None = None, headers: dict |
         return e.code, raw, {k.lower(): v for k, v in e.headers.items()}
     except Exception as e:
         return 0, str(e), {}
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 def has_header(headers: dict, name: str, needle: str = "") -> bool:
@@ -60,7 +66,7 @@ def no_leak(text: str) -> bool:
 
 def main() -> int:
     # 1. HTTP must redirect to HTTPS.
-    st, _, hd = req("http://bizliftaisolutions.ie/app/index.html")
+    st, _, hd = req("http://bizliftaisolutions.ie/app/index.html", follow=False)
     loc = hd.get("location", "")
     add(st in (301, 302, 307, 308) and loc.startswith("https://"), "The public site sends http links to safe https.")
 
