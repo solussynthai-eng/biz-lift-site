@@ -31,18 +31,27 @@
       section.appendChild(head);
       var grid = el("div", "grid");
       group.tools.forEach(function (t) {
-        var card = el("article", "tool-card" + (t.browser ? "" : " pc-only"));
+        var card = el("article", "tool-card" + ((t.browser || t.phone) ? "" : " pc-only"));
         card.setAttribute("data-tool", t.id);
         card.appendChild(el("h3", "", t.name));
         card.appendChild(el("p", "line", t.line));
         var badges = el("div", "badges");
         badges.appendChild(el("span", "badge plan", t.planLabel));
-        badges.appendChild(el("span", "badge " + (t.browser ? "ok" : "pc"), t.browser ? "Runs in your browser" : "Needs Gerard's PC"));
+        if (t.badge) {
+          badges.appendChild(el("span", "badge ok", t.badge));
+        } else {
+          badges.appendChild(el("span", "badge " + ((t.browser || t.phone) ? "ok" : "pc"), (t.browser || t.phone) ? "Runs in your browser" : "Needs Gerard's PC"));
+        }
+        if (t.statusLabel) {
+          badges.appendChild(el("span", "badge warn", t.statusLabel));
+        }
         if (!t.browser && t.status !== "Ready" && t.need) {
           badges.appendChild(el("span", "badge warn", "Needs setup: " + t.need));
         }
         card.appendChild(badges);
-        if (t.browser) {
+        if (t.where) {
+          card.appendChild(el("p", "where", t.where));
+        } else if (t.browser) {
           card.appendChild(el("p", "where", "Works on a Mac or Windows computer. No install needed."));
         } else {
           card.appendChild(el("p", "where pc", "Runs only on Gerard's Windows PC. Contact Biz Lift to use it."));
@@ -56,7 +65,7 @@
           buy.rel = "noopener";
         }
         actions.appendChild(buy);
-        var link = el("a", "btn ghost", t.browser ? "Open tool" : "See tool details");
+        var link = el("a", "btn ghost", (t.browser && t.status === "Ready") ? "Open tool" : "See tool details");
         link.href = "tools/" + t.slug + "/index.html";
         actions.appendChild(link);
         card.appendChild(actions);
