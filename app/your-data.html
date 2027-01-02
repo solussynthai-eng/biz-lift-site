@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.bizliftaisolutions.ie; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Your data — Biz Lift AI Solutions</title>
 <link rel="icon" href="/assets/logo-180.png">
@@ -80,46 +82,6 @@
   </footer>
 </div>
 <script src="account.js"></script>
-<script>
-(function () {
-  "use strict";
-  var A = window.BizLiftAuth;
-  var signedOut = document.getElementById("delete-signed-out");
-  var form = document.getElementById("delete-form");
-  var msg = document.getElementById("delete-msg");
-  var btn = document.getElementById("delete-btn");
-
-  A.api("/api/me").then(function (r) {
-    if (r.ok) {
-      signedOut.hidden = true;
-      form.hidden = false;
-    }
-  }).catch(function () {});
-
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var pw = document.getElementById("delete-pw").value;
-    if (!pw) { msg.textContent = "Enter your password."; msg.className = "account-msg error"; return; }
-    btn.disabled = true;
-    msg.textContent = "Deleting your account…";
-    msg.className = "account-msg";
-    A.api("/api/account", { method: "DELETE", body: { password: pw } }).then(function (r) {
-      if (r.ok) {
-        msg.textContent = "Your account and saved work are deleted. Signing you out…";
-        msg.className = "account-msg ok";
-        setTimeout(function () { window.location.href = "index.html"; }, 800);
-      } else {
-        btn.disabled = false;
-        msg.textContent = (r.data && r.data.message) || "Could not delete the account. Try again.";
-        msg.className = "account-msg error";
-      }
-    }).catch(function () {
-      btn.disabled = false;
-      msg.textContent = "Could not reach the account service. Try again.";
-      msg.className = "account-msg error";
-    });
-  });
-})();
-</script>
+<script src="page-your-data.js"></script>
 </body>
 </html>

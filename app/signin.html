@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.bizliftaisolutions.ie; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Sign in — Biz Lift AI Solutions</title>
 <link rel="icon" href="/assets/logo-180.png">
@@ -50,40 +52,6 @@
   </footer>
 </div>
 <script src="account.js"></script>
-<script>
-(function () {
-  "use strict";
-  var form = document.getElementById("signin-form");
-  var msg = document.getElementById("form-msg");
-  var btn = document.getElementById("signin-btn");
-  var A = window.BizLiftAuth;
-  function show(text, cls) { msg.textContent = text; msg.className = "account-msg" + (cls ? " " + cls : ""); }
-
-  A.api("/api/me").then(function (r) {
-    if (r.ok) { window.location.replace("account.html"); }
-  }).catch(function () {});
-
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var email = document.getElementById("email").value.trim();
-    var password = document.getElementById("password").value;
-    if (!email || !password) { show("Enter your email and password.", "error"); return; }
-    btn.disabled = true;
-    show("Signing in…", "");
-    A.api("/api/auth/signin", { method: "POST", body: { email: email, password: password } }).then(function (r) {
-      if (r.ok) {
-        var next = A.safeNext(new URLSearchParams(window.location.search).get("next"));
-        window.location.href = next || "account.html";
-        return;
-      }
-      btn.disabled = false;
-      show((r.data && r.data.message) || "Email or password is wrong.", "error");
-    }).catch(function () {
-      btn.disabled = false;
-      show("Could not reach the account service. Check your connection and try again.", "error");
-    });
-  });
-})();
-</script>
+<script src="page-signin.js"></script>
 </body>
 </html>
