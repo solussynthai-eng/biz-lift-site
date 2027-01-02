@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Business Finder — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<style>
+.biz-card{margin:14px 0; padding:16px; border-radius:14px; background:rgba(10,7,21,.72); border:1px solid var(--edge); min-width:0}
+.biz-head{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between}
+.biz-badge{display:inline-block; font-family:"Cinzel",Georgia,serif; font-size:13px; letter-spacing:.05em; line-height:1.35; border-radius:999px; padding:5px 11px; border:1px solid; white-space:normal}
+.biz-badge.lead{color:#120a20; background:linear-gradient(100deg,var(--pink),var(--purple) 55%,var(--blue)); border-color:var(--edge)}
+.biz-badge.site{color:var(--soft); border-color:var(--edge2); background:rgba(154,92,255,.12)}
+.biz-details{list-style:none; padding:0; margin:12px 0 0}
+.biz-details li{padding:6px 0; border-bottom:1px solid rgba(244,213,138,.14); font-size:18px; line-height:1.45; overflow-wrap:anywhere}
+.biz-details li:last-child{border-bottom:0}
+.biz-details b{font-family:"Cinzel",Georgia,serif; font-size:13px; letter-spacing:.05em; color:var(--gold); text-transform:uppercase; margin-right:6px}
+.biz-details a{color:var(--blue); overflow-wrap:anywhere}
+.biz-sugg-title{font-family:"Cinzel",Georgia,serif; font-size:14px; letter-spacing:.06em; color:var(--gold); text-transform:uppercase; margin:12px 0 4px}
+.biz-sugg{margin:4px 0 0; padding-left:22px; font-size:17px; line-height:1.5}
+.biz-sugg li{margin:5px 0}
+.biz-sugg b{color:var(--gold)}
+</style>
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Uses OpenStreetMap only when you press Find businesses. No key, no account.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="free-business-finder"><div class="buy-text"><strong>Starter plan</strong><span>€97 a month &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="https://buy.stripe.com/5kQ8wP4TP2CHbIvglw7kc02" target="_blank" rel="noopener" aria-label="Buy Starter plan">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>Business Finder</h1>
+    <p class="sub">Tool to find real local businesses anywhere in the world from OpenStreetMap. Type a country, a town or city, one kind of business and how many you want. See the public details from the map, mark businesses with no website listed as your best sales leads, and get up to 3 Biz Lift service ideas for each one. It never invents a business, a phone number or an email, and it never shows a private email address.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Type a country like Ireland, a town or city like Bray, one kind of business like dentist, plumber, cafe, gym or hairdresser, and how many results you want, like 5. Press <strong>Find businesses</strong>. The page asks the OpenStreetMap service for real businesses. Then copy your lead list into Excel or download a CSV file.</p>
+  <p class="bad-review-note">Details come from the OpenStreetMap service. Check each one before you contact them. No private emails are found or guessed.</p>
+  <p class="bad-review-note">Plain note: you must check each result yourself, and follow data protection rules in Ireland and the EU before any marketing contact.</p>
+  <p class="service-line">The paid service for this tool is <strong>Starter</strong>: €97 a month.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your search</h2>
+    <form id="finder-form" novalidate autocomplete="off">
+      <div class="grid2">
+        <label class="field" for="country"><span>Country</span>
+          <input id="country" name="country" type="text" maxlength="60" placeholder="Ireland" required>
+          <span class="hint">Type the country in words, like Ireland, United Kingdom or United States.</span>
+        </label>
+        <label class="field" for="town"><span>Town or city</span>
+          <input id="town" name="town" type="text" maxlength="60" placeholder="Bray" required>
+          <span class="hint">One town or city in that country, like Bray or London.</span>
+        </label>
+        <label class="field" for="kind"><span>Kind of business</span>
+          <input id="kind" name="kind" type="text" maxlength="40" placeholder="dentist" required>
+          <span class="hint">One kind only, like dentist, plumber, cafe, gym or hairdresser.</span>
+        </label>
+        <label class="field" for="count"><span>Number of results</span>
+          <input id="count" name="count" type="text" inputmode="numeric" maxlength="2" placeholder="5" required>
+          <span class="hint">A number from 1 to 20, like 5.</span>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="find-btn" type="submit">Find businesses</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your business leads</h2>
+    <p class="guided-note" id="results-summary"></p>
+    <p class="guided-note hidden" id="results-note"></p>
+    <p class="bad-review-note">Details come from the OpenStreetMap service. Check each one before you contact them. No private emails are found or guessed.</p>
+
+    <div id="business-list"></div>
+
+    <article class="out-card">
+      <h3>Lead list to copy into Excel</h3>
+      <p class="when">The columns are split by tabs, so they paste straight into Excel as columns. Every line comes from the OpenStreetMap result. Check each one before you contact them.</p>
+      <div class="actions" style="margin-bottom:10px">
+        <button class="btn" id="copy-leads-btn" type="button">Copy my lead list</button>
+        <button class="btn ghost" type="button" data-copy="lead-list-copy" data-status="lead-copy-status">Copy lead list</button>
+        <button class="btn ghost" id="download-csv-btn" type="button">Download CSV</button>
+      </div>
+      <textarea class="copybox" id="lead-list-copy" rows="12" readonly aria-label="Lead list with tab-separated columns ready for Excel"></textarea>
+      <p class="copy-status" id="lead-copy-status" role="status"></p>
+      <p class="copy-status" id="download-status" role="status"></p>
+    </article>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to help you find and win more local customers? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Starter</strong> — €97 a month.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Type the country, like Ireland, United Kingdom or United States. Type the country in words only.</li>
+      <li>Type one town or city in that country, like Bray or London.</li>
+      <li>Type one kind of business, like dentist, plumber, cafe, gym or hairdresser. One kind at a time works best.</li>
+      <li>Type how many results you want, from 1 to 20, like 5.</li>
+      <li>Press <strong>Find businesses</strong>. The page asks the OpenStreetMap service through its public Overpass service. It needs no key and no account. It is the only time this page uses the internet.</li>
+      <li>You get a card for each real business: business name, kind, address, town, phone number if listed, website if listed, and map position. It never invents a business, a phone number or an email. It never guesses a phone number or an email. It never shows or guesses a private email address.</li>
+      <li>Businesses with no website listed are marked plainly as <strong>No website listed — best sales lead</strong>.</li>
+      <li>Each business shows up to 3 Biz Lift service suggestions from the approved list, with one plain reason line each based only on what the map shows.</li>
+      <li>Press <strong>Copy my lead list</strong> or <strong>Copy lead list</strong> to copy the tab-separated list for Excel, or press <strong>Download CSV</strong> to save a CSV file on this PC.</li>
+      <li>If the map service is offline, the page says plainly: "The map service is not answering now. Try again in a minute." It never fills the gap with invented businesses.</li>
+      <li>If you want Biz Lift to help you find and win more local customers, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>Details come from the OpenStreetMap service. Check each one before you contact them. No private emails are found or guessed.</p>
+    <p>Plain note: you must check each result yourself, and follow data protection rules in Ireland and the EU before any marketing contact.</p>
+    <p>The paid service is <strong>Starter</strong>: €97 a month. It gives a small business a simple website to start winning local customers.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../invoice-reminder-writer/index.html">Invoice Reminder Writer</a>
+      <a class="btn ghost" href="../quote-follow-up-writer/index.html">Quote Follow-Up Writer</a>
+      <a class="btn ghost" href="../google-listing-health-check/index.html">Google Listing Health Check</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "business-finder";
+  var OFFLINE_MSG = "The map service is not answering now. Try again in a minute.";
+  var EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+  var form = document.getElementById("finder-form");
+  var findBtn = document.getElementById("find-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formMsg = document.getElementById("form-msg");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+  var findLabel = findBtn.textContent;
+  var lastRows = [];
+  var COLUMNS = ["Business name", "Kind", "Address", "Town", "Phone", "Website", "No website listed", "Map position", "Suggested services"];
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+  function clean(raw) { return String(raw || "").trim().replace(/\s+/g, " "); }
+  function scrub(raw) { return String(raw == null ? "" : raw).replace(EMAIL_RE, " ").replace(/\s+/g, " ").trim(); }
+  function setBusy(busy) { findBtn.disabled = busy; findBtn.textContent = busy ? "Finding…" : findLabel; }
+  function showPrompt(text, fieldId) { formMsg.textContent = text; if (fieldId) { byId(fieldId).focus(); } }
+  function resetMessages() { formMsg.textContent = ""; refusal.classList.add("hidden"); }
+  function isPlaceName(s) { return /^[\p{L}][\p{L} .'\-]*$/u.test(s) && /[\p{L}]{2,}/u.test(s); }
+  function tsvSafe(v) { return String(v == null ? "" : v).replace(/[\t\r\n]+/g, " ").trim(); }
+  function csvCell(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+
+  function postJson(url, body) {
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      cache: "no-store"
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!d || typeof d !== "object") { d = {}; }
+        d._http = r.status;
+        return d;
+      });
+    });
+  }
+
+  function joinList(items) {
+    if (items.length <= 1) { return items[0] || ""; }
+    return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+  }
+
+  // Approved Biz Lift services and prices only. Reasons use only the map fields returned.
+  function buildSuggestions(b) {
+    var out = [];
+    function add(name, price, reason) {
+      if (out.length >= 3) { return; }
+      for (var i = 0; i < out.length; i++) { if (out[i].name === name) { return; } }
+      out.push({ name: name, price: price, reason: reason });
+    }
+    var hasWebsite = !!b.has_website && !!b.website;
+    var hasPhone = !!b.has_phone && !!b.phone;
+    var hasAddress = !!b.has_address && !!b.address;
+    var hasTown = !!b.has_town;
+    if (!hasWebsite) {
+      add("Starter", "€97 a month", "No website is listed on the map, so Starter can give this business a simple website.");
+    } else {
+      add("Website Checking", "from €49 a month", "A website is listed on the map, so it can be checked for clear content and contact details.");
+    }
+    var missing = [];
+    if (!hasPhone) { missing.push("a phone number"); }
+    if (!hasAddress) { missing.push("a full address"); }
+    if (!hasTown) { missing.push("a town"); }
+    if (missing.length) {
+      add("Google Listing Care", "from €89 a month", "The map listing is missing " + joinList(missing) + ", so the listing can be tidied up.");
+    } else {
+      add("Google Listing Care", "from €89 a month", "The map listing lists a phone number, an address and a town, so it can be kept up to date.");
+    }
+    if (hasPhone && hasWebsite) {
+      add("Review Reply Desk", "€49 a month", "A phone number and a website are listed, so customer reviews can be answered.");
+    } else if (hasPhone && !hasWebsite) {
+      add("Quote Follower", "€59 a month", "A phone number is listed but no website is listed, so quotes can be followed up by phone.");
+    } else if (!hasPhone && hasWebsite) {
+      add("Quote Follower", "€59 a month", "A website is listed but no phone number is listed, so quote follow-up can start from the website.");
+    }
+    return out;
+  }
+
+  function makeRow(b) {
+    var name = scrub(b.name);
+    var kind = scrub(b.kind);
+    var address = scrub(b.address) || "Not listed on the map";
+    var town = scrub(b.town);
+    if (b.town_from_search) { town = town + " (from your search — not listed on the map)"; }
+    var phone = scrub(b.phone) || "Not listed on the map";
+    var website = scrub(b.website);
+    if (website.indexOf("@") !== -1) { website = ""; }
+    var websiteText = website || "No website listed";
+    var noWebsite = website ? "No" : "Yes";
+    var lat = Number(b.lat);
+    var lon = Number(b.lon);
+    var mapPosition = (isFinite(lat) && isFinite(lon)) ? (lat + ", " + lon) : "Not listed on the map";
+    var suggestions = buildSuggestions({
+      has_website: !!website, website: website, has_phone: !!scrub(b.phone), phone: scrub(b.phone),
+      has_address: !!(scrub(b.address)), address: scrub(b.address), has_town: !b.town_from_search
+    });
+    var suggestionText = suggestions.map(function (s) { return s.name + " — " + s.price + " (" + s.reason + ")"; }).join(" | ");
+    return {
+      raw: b, name: name, kind: kind, address: address, town: town, phone: phone,
+      website: website, websiteText: websiteText, noWebsite: noWebsite, mapPosition: mapPosition,
+      osmUrl: scrub(b.osm_url || ""), lat: lat, lon: lon, suggestions: suggestions,
+      suggestionText: suggestionText
+    };
+  }
+
+  function renderBusinesses(data) {
+    var wrap = byId("business-list");
+    wrap.textContent = "";
+    var list = Array.isArray(data.businesses) ? data.businesses : [];
+    var rows = list.map(makeRow).filter(function (r) { return !!r.name; });
+    lastRows = rows;
+
+    rows.forEach(function (r) {
+      var card = document.createElement("article");
+      card.className = "biz-card";
+
+      var head = document.createElement("div");
+      head.className = "biz-head";
+      var h3 = document.createElement("h3");
+      h3.textContent = r.name;
+      head.appendChild(h3);
+      var badge = document.createElement("span");
+      badge.className = "biz-badge " + (r.website ? "site" : "lead");
+      badge.textContent = r.website ? "Website listed" : "No website listed — best sales lead";
+      head.appendChild(badge);
+      card.appendChild(head);
+
+      var ul = document.createElement("ul");
+      ul.className = "biz-details";
+      function addDetail(label, value, asLink) {
+        var li = document.createElement("li");
+        var b = document.createElement("b");
+        b.textContent = label;
+        li.appendChild(b);
+        if (asLink) {
+          var a = document.createElement("a");
+          a.href = asLink;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = value;
+          li.appendChild(a);
+        } else {
+          li.appendChild(document.createTextNode(value));
+        }
+        ul.appendChild(li);
+      }
+      addDetail("Business name", r.name);
+      addDetail("Kind", r.kind);
+      addDetail("Address", r.address);
+      addDetail("Town", r.town);
+      addDetail("Phone", r.phone);
+      if (r.website) {
+        var href = /^https?:\/\//i.test(r.website) ? r.website : "";
+        addDetail("Website", r.website, href);
+      } else {
+        addDetail("Website", "No website listed");
+      }
+      addDetail("Map position", r.mapPosition);
+      if (r.osmUrl) {
+        addDetail("Map link", "View on OpenStreetMap", r.osmUrl);
+      }
+      card.appendChild(ul);
+
+      var st = document.createElement("p");
+      st.className = "biz-sugg-title";
+      st.textContent = "Biz Lift services to suggest";
+      card.appendChild(st);
+      var sul = document.createElement("ul");
+      sul.className = "biz-sugg";
+      r.suggestions.forEach(function (s) {
+        var li = document.createElement("li");
+        var b = document.createElement("b");
+        b.textContent = s.name + " — " + s.price;
+        li.appendChild(b);
+        li.appendChild(document.createTextNode(". " + s.reason));
+        sul.appendChild(li);
+      });
+      if (!r.suggestions.length) {
+        var none = document.createElement("li");
+        none.textContent = "No service suggestion for this listing.";
+        sul.appendChild(none);
+      }
+      card.appendChild(sul);
+      wrap.appendChild(card);
+    });
+
+    var tsvLines = [COLUMNS.join("\t")];
+    rows.forEach(function (r) {
+      tsvLines.push([
+        r.name, r.kind, r.address, r.town, r.phone, r.websiteText, r.noWebsite, r.mapPosition, r.suggestionText
+      ].map(tsvSafe).join("\t"));
+    });
+    byId("lead-list-copy").value = tsvLines.join("\n");
+    byId("lead-copy-status").textContent = "";
+    byId("lead-copy-status").className = "copy-status";
+    byId("download-status").textContent = "";
+    byId("download-status").className = "copy-status";
+
+    var total = rows.length;
+    var kindWord = data.kind ? String(data.kind) : "business";
+    byId("results-summary").textContent = "Showing " + total + " real " + (total === 1 ? "business" : "businesses") + " from OpenStreetMap for " + kindWord + " in " + data.town + ", " + data.country + ". Sorted by distance from the town centre.";
+    var note = byId("results-note");
+    if (total < Number(data.limit || 0)) {
+      note.textContent = "Only " + total + " real " + (total === 1 ? "business was" : "businesses were") + " listed on the map for that search. Try a nearby town, a bigger number, or another kind of business.";
+      note.classList.remove("hidden");
+    } else {
+      note.textContent = "";
+      note.classList.add("hidden");
+    }
+    results.classList.remove("hidden");
+    FT.fitCopyBoxes(results);
+  }
+
+  function csvText(rows) {
+    var lines = [COLUMNS.map(csvCell).join(",")];
+    rows.forEach(function (r) {
+      lines.push([
+        r.name, r.kind, r.address, r.town, r.phone, r.websiteText, r.noWebsite, r.mapPosition, r.suggestionText
+      ].map(csvCell).join(","));
+    });
+    return lines.join("\r\n") + "\r\n";
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      country: clean(val("country")),
+      town: clean(val("town")),
+      kind: clean(val("kind")),
+      count: clean(val("count"))
+    };
+    setBusy(true);
+    FT.guardCheck(TOOL, [raw.country, raw.town, raw.kind, raw.count].join("\n")).then(function (check) {
+      if (!check.ok) {
+        setBusy(false); results.classList.add("hidden");
+        showPrompt(check.error || "The content check could not run. Refresh the page and try again.");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(false); refusal.classList.remove("hidden"); results.classList.add("hidden");
+        return;
+      }
+      if (!raw.country) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type a country, like Ireland.", "country"); return; }
+      if (!isPlaceName(raw.country)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the country in letters only, like Ireland.", "country"); return; }
+      if (raw.country.length > 60) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep the country name under 60 letters, like Ireland.", "country"); return; }
+      if (!raw.town) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type a town or city, like Bray.", "town"); return; }
+      if (!isPlaceName(raw.town)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the town or city in letters only, like Bray.", "town"); return; }
+      if (raw.town.length > 60) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep the town or city name under 60 letters, like Bray.", "town"); return; }
+      if (!raw.kind) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type one kind of business, like dentist, plumber, cafe, gym or hairdresser.", "kind"); return; }
+      if (!isPlaceName(raw.kind)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type one kind of business in words, like dentist, plumber, cafe, gym or hairdresser.", "kind"); return; }
+      if (raw.kind.length > 40) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep the kind of business under 40 letters, like dentist.", "kind"); return; }
+      if (!raw.count) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type how many results you want, like 5.", "count"); return; }
+      if (!/^\d+$/.test(raw.count)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the number of results in digits, like 5.", "count"); return; }
+      var n = Number(raw.count);
+      if (!isFinite(n) || n < 1 || n > 20) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type a number from 1 to 20, like 5.", "count"); return; }
+
+      FT.searchBusinesses({ country: raw.country, town: raw.town, kind: raw.kind, limit: n }).then(function (d) {
+        setBusy(false);
+        if (!d || d.offline || !d.ok) {
+          if (d && d.notFound && d.error) {
+            results.classList.add("hidden");
+            showPrompt(d.error);
+            return;
+          }
+          results.classList.add("hidden");
+          showPrompt(OFFLINE_MSG);
+          return;
+        }
+        if (!Array.isArray(d.businesses) || !d.businesses.length) {
+          results.classList.add("hidden");
+          showPrompt("I found no " + raw.kind.toLowerCase() + " listings in " + raw.town + ", " + (d.country || raw.country) + " on the map. Try a nearby town, another kind of business, or check the spelling.");
+          return;
+        }
+        renderBusinesses(d);
+        results.scrollIntoView({ behavior: "smooth", block: "start" });
+      }).catch(function () {
+        setBusy(false);
+        results.classList.add("hidden");
+        showPrompt(OFFLINE_MSG);
+      });
+    }).catch(function () {
+      setBusy(false);
+      results.classList.add("hidden");
+      showPrompt("The content check could not run. Refresh the page and try again.");
+    });
+  });
+
+  byId("copy-leads-btn").addEventListener("click", function () {
+    var ta = byId("lead-list-copy");
+    var st = byId("lead-copy-status");
+    if (!ta.value.trim()) {
+      st.textContent = "Find businesses first, then copy the list.";
+      st.className = "copy-status bad";
+      return;
+    }
+    FT.copyFromBox(ta, st);
+  });
+
+  byId("download-csv-btn").addEventListener("click", function () {
+    var st = byId("download-status");
+    if (!lastRows.length) {
+      st.textContent = "Find businesses first, then download the CSV.";
+      st.className = "copy-status bad";
+      return;
+    }
+    var csv = csvText(lastRows);
+    var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "business-finder-leads.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    st.textContent = "Saved to your device as business-finder-leads.csv.";
+    st.className = "copy-status ok";
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    resetMessages();
+    results.classList.add("hidden");
+    lastRows = [];
+    byId("business-list").textContent = "";
+    byId("lead-list-copy").value = "";
+    byId("lead-copy-status").textContent = "";
+    byId("download-status").textContent = "";
+    byId("country").focus();
+  });
+
+  FT.wireCopyButtons(document);
+  FT.wireLeadForm({ tool: TOOL, formId: "lead-form", emailId: "lead-email", btnId: "lead-btn", msgId: "lead-msg", refusalId: "refusal", resultsId: "results" });
+})();
+</script>
+</body>
+</html>

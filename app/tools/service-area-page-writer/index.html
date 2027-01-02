@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Service Area Page Writer — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="service-area-page-writer"><div class="buy-text"><strong>Extra web page</strong><span>€99 &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="https://buy.stripe.com/bJe6oHdql9154g3c5g7kc0l" target="_blank" rel="noopener" aria-label="Buy Extra web page">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>Service Area Page Writer</h1>
+    <p class="sub">Tool for plumbers, electricians, builders, cleaners, gardeners and mobile services. Type your business name, your town, the towns or areas you serve, your main services and your phone number. Get a short plain web page of about 120 words for each area, ready to paste into your website. It never claims reviews, awards or years in business you did not type. Nothing is sent from this page.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Type your business name, your town, your areas, your services and your phone. Press <strong>Write my area pages</strong>. Copy the page for each area. Nothing is sent from this page.</p>
+  <p class="bad-review-note">Plain note: this is not legal advice. The owner's solicitor must check wording where it applies.</p>
+  <p class="service-line">The paid service for this is <strong>Extra website page</strong>: €99 per page.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your service area details</h2>
+    <form id="area-form" novalidate autocomplete="off">
+      <div class="grid2">
+        <label class="field" for="business-name"><span>Business name</span>
+          <input id="business-name" name="business-name" type="text" maxlength="200" value="Biz Lift AI Solutions" placeholder="Bray Plumbing" required>
+          <span class="hint">The name you want customers to see, like Bray Plumbing.</span>
+        </label>
+        <label class="field" for="town"><span>Your town</span>
+          <input id="town" name="town" type="text" maxlength="80" placeholder="Bray" required>
+          <span class="hint">The town you are based in, like Bray.</span>
+        </label>
+        <label class="field" for="areas" style="grid-column:1 / -1"><span>Towns or areas you serve</span>
+          <textarea id="areas" name="areas" rows="4" maxlength="1000" placeholder="Bray&#10;Greystones&#10;Delgany&#10;Enniskerry" required></textarea>
+          <span class="hint">One area per line, or split them with commas. You get one page for your main town and one for each area on this list. Type only real places you serve.</span>
+        </label>
+        <label class="field" for="services" style="grid-column:1 / -1"><span>Main services</span>
+          <textarea id="services" name="services" rows="3" maxlength="500" placeholder="plumbing repairs, boiler service and emergency call-outs" required></textarea>
+          <span class="hint">A few plain words, like plumbing repairs, boiler service and emergency call-outs.</span>
+        </label>
+        <label class="field" for="phone"><span>Phone number</span>
+          <input id="phone" name="phone" type="text" maxlength="60" placeholder="01 555 1234" required>
+          <span class="hint">The phone number you want customers to call, like 01 555 1234.</span>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="write-btn" type="submit">Write my area pages</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your service area pages</h2>
+    <p class="guided-note" id="results-note">Each area page is about 120 words and uses only the details you typed. It never claims reviews, awards or years in business you did not type. Check every word before you publish it.</p>
+    <div id="area-pages"></div>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to build your service area pages for you? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Extra website page</strong> — €99 per page.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Type your business name, like Bray Plumbing.</li>
+      <li>Type your town, like Bray.</li>
+      <li>Type the towns or areas you serve, one per line or split with commas, like Greystones, Delgany and Enniskerry. Type only real places you serve. You get one page for your main town and one for each area on this list. If your main town is on the list too, you get one page for it, not two.</li>
+      <li>Type your main services in plain words, like plumbing repairs, boiler service and emergency call-outs.</li>
+      <li>Type your phone number, like 01 555 1234.</li>
+      <li>Press <strong>Write my area pages</strong>. You get one short web page of about 120 words for each area, in plain words, ready to paste into your website.</li>
+      <li>The pages use only the details you typed. They never claim reviews, awards or years in business you did not type. Read each page before you publish it.</li>
+      <li>Press a copy button for the area you need, then paste the page into your website editor. Copy does not send or publish anything.</li>
+      <li>If you want Biz Lift to build your service area pages for you, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>Plain note: this is not legal advice. The owner's solicitor must check wording where it applies.</p>
+    <p>The paid service is <strong>Extra website page</strong>: €99 per page. Biz Lift builds the pages and adds them to your website.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../job-cost-profit-checker/index.html">Job Cost and Profit Checker</a>
+      <a class="btn ghost" href="../simple-terms-conditions-starter/index.html">Simple Terms and Conditions Starter</a>
+      <a class="btn ghost" href="../invoice-reminder-writer/index.html">Invoice Reminder Writer</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "service-area-page-writer";
+  var form = document.getElementById("area-form");
+  var writeBtn = document.getElementById("write-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formMsg = document.getElementById("form-msg");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+  var writeLabel = writeBtn.textContent;
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+  function clean(raw) { return String(raw || "").trim().replace(/\s+/g, " "); }
+  function hasLetters(s) { return /[A-Za-z]/.test(s); }
+  function hasAlphaNum(s) { return /[A-Za-z0-9]/.test(s); }
+  function setBusy(busy) { writeBtn.disabled = busy; writeBtn.textContent = busy ? "Checking…" : writeLabel; }
+  function showPrompt(text, fieldId) { formMsg.textContent = text; if (fieldId) { byId(fieldId).focus(); } }
+  function resetMessages() { formMsg.textContent = ""; refusal.classList.add("hidden"); }
+
+  function clipWords(text, max) {
+    var s = clean(text);
+    if (s.length <= max) { return s; }
+    var cut = s.slice(0, max);
+    var sp = cut.lastIndexOf(" ");
+    if (sp >= Math.floor(max * 0.5)) { cut = cut.slice(0, sp); }
+    cut = cut.replace(/[\s,;:\-–—|.]+$/g, "");
+    return cut.slice(0, max);
+  }
+  function wordCount(text) {
+    var t = clean(text);
+    return t ? t.split(" ").length : 0;
+  }
+  function fill(tpl, v) {
+    return tpl.replace(/\{biz\}/g, v.biz).replace(/\{town\}/g, v.town).replace(/\{area\}/g, v.area)
+      .replace(/\{services\}/g, v.services).replace(/\{service1\}/g, v.service1).replace(/\{phone\}/g, v.phone);
+  }
+
+  var POOL = [
+    "We are happy to answer questions before you book.",
+    "Please call us to check if we cover your area.",
+    "We will agree the price with you before we start.",
+    "If you would like a quote, call us and tell us what you need.",
+    "Call us on {phone} to arrange a visit.",
+    "You can ask us for a clear price before any work begins.",
+    "Tell us what you need and we will say what the job involves."
+  ];
+
+  function buildPage(v) {
+    var head = fill("Need help with {service1} in {area}? Call {biz} on {phone}.", v);
+    var p1 = fill("{biz} serves {area} and nearby areas. We offer {services}. If you need help in {area}, call us on {phone}.", v);
+    var p2 = fill("Our team is based in {town} and works with customers in {area}. Call {phone} to ask a question or book a visit.", v);
+    var p3 = fill("We keep our prices clear and explain the work before we start. We will tell you what the job needs and how long it should take. If you are in {area} and want {service1}, call {biz} on {phone}.", v);
+    var text = head + "\n\n" + p1 + "\n\n" + p2 + "\n\n" + p3;
+    var i, s, cand;
+    for (i = 0; i < POOL.length; i++) {
+      if (wordCount(text) >= 112) { break; }
+      s = fill(POOL[i], v);
+      cand = text + "\n\n" + s;
+      if (wordCount(cand) <= 136) { text = cand; }
+    }
+    return text;
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      biz: clean(val("business-name")),
+      town: clean(val("town")),
+      areasText: val("areas"),
+      services: clean(val("services")),
+      phone: clean(val("phone"))
+    };
+
+    setBusy(true);
+    FT.guardCheck(TOOL, [raw.biz, raw.town, raw.areasText, raw.services, raw.phone].join("\n")).then(function (check) {
+      if (!check.ok) {
+        setBusy(false); results.classList.add("hidden");
+        showPrompt(check.error || "The content check could not run. Refresh the page and try again.");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(false); refusal.classList.remove("hidden"); results.classList.add("hidden");
+        return;
+      }
+      if (!raw.biz) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name, like Bray Plumbing.", "business-name"); return; }
+      if (!hasLetters(raw.biz) || raw.biz.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name in words, like Bray Plumbing.", "business-name"); return; }
+      if (raw.biz.length > 200) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your business name under 200 letters, like Bray Plumbing.", "business-name"); return; }
+      if (!raw.town) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your town, like Bray.", "town"); return; }
+      if (!hasLetters(raw.town) || raw.town.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your town in words, like Bray.", "town"); return; }
+      if (raw.town.length > 80) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your town under 80 letters, like Bray.", "town"); return; }
+      if (!raw.areasText) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type at least one town or area you serve, like Greystones.", "areas"); return; }
+      var rawAreas = raw.areasText.split(/[\r\n,;]+/).map(function (s) { return clean(s); }).filter(Boolean);
+      if (!rawAreas.length) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type at least one town or area you serve, like Greystones.", "areas"); return; }
+      var seen = {}, areaList = [], i, a;
+      var townTitle = FT.titleCaseName(raw.town) || raw.town;
+      seen[townTitle.toLowerCase()] = true;
+      areaList.push(townTitle);
+      for (i = 0; i < rawAreas.length; i++) {
+        a = clean(rawAreas[i]);
+        if (!hasLetters(a) || a.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("The area \"" + a.slice(0, 40) + "\" is not a place name. Type places in words, like Greystones.", "areas"); return; }
+        if (a.length > 60) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep each area name under 60 letters, like Greystones.", "areas"); return; }
+        a = FT.titleCaseName(a) || a;
+        if (!seen[a.toLowerCase()]) { seen[a.toLowerCase()] = true; areaList.push(a); }
+      }
+      if (rawAreas.length > 20) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep the list to 20 areas or fewer.", "areas"); return; }
+      if (!raw.services) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your main services, like plumbing repairs, boiler service and emergency call-outs.", "services"); return; }
+      if (!hasLetters(raw.services) || raw.services.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your main services in words, like plumbing repairs and boiler service.", "services"); return; }
+      if (raw.services.length > 500) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your main services under 500 letters.", "services"); return; }
+      if (!raw.phone) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your phone number, like 01 555 1234.", "phone"); return; }
+      var digits = (raw.phone.match(/\d/g) || []).length;
+      if (!hasAlphaNum(raw.phone) || digits < 6) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type a real phone number with digits, like 01 555 1234.", "phone"); return; }
+      if (raw.phone.length > 60) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your phone number under 60 letters, like 01 555 1234.", "phone"); return; }
+
+      var biz = clipWords(FT.cleanBusinessName(raw.biz) || raw.biz, 40);
+      var servicesFull = clipWords(raw.services.replace(/[.]+$/, ""), 80);
+      var service1 = clipWords(servicesFull.split(/,| and /i)[0], 24) || servicesFull;
+      var phone = clipWords(raw.phone, 20);
+      var wrap = byId("area-pages");
+      wrap.textContent = "";
+      var idx, area, v, text, wc, card, ohead, h3, btn, when, pill, ta, st;
+      for (idx = 0; idx < areaList.length; idx++) {
+        area = clipWords(areaList[idx], 24);
+        v = {
+          biz: biz, town: clipWords(townTitle, 20), area: area,
+          services: servicesFull, service1: service1, phone: phone
+        };
+        text = buildPage(v);
+        wc = wordCount(text);
+        card = document.createElement("article");
+        card.className = "out-card";
+        ohead = document.createElement("div");
+        ohead.className = "out-head";
+        h3 = document.createElement("h3");
+        h3.textContent = "Area page: " + areaList[idx];
+        btn = document.createElement("button");
+        btn.className = "btn ghost";
+        btn.type = "button";
+        btn.textContent = "Copy " + areaList[idx] + " page";
+        btn.setAttribute("data-copy", "area-page-" + (idx + 1));
+        btn.setAttribute("data-status", "area-page-" + (idx + 1) + "-status");
+        ohead.appendChild(h3);
+        ohead.appendChild(btn);
+        when = document.createElement("p");
+        when.className = "when";
+        when.textContent = "Ready to paste into your website. Word count: ";
+        pill = document.createElement("span");
+        pill.className = "count-pill";
+        pill.id = "area-words-" + (idx + 1);
+        pill.textContent = wc + " words";
+        when.appendChild(pill);
+        ta = document.createElement("textarea");
+        ta.className = "copybox";
+        ta.id = "area-page-" + (idx + 1);
+        ta.rows = 12;
+        ta.readOnly = true;
+        ta.setAttribute("aria-label", "Service area page for " + areaList[idx]);
+        ta.value = text;
+        st = document.createElement("p");
+        st.className = "copy-status";
+        st.id = "area-page-" + (idx + 1) + "-status";
+        st.setAttribute("role", "status");
+        card.appendChild(ohead);
+        card.appendChild(when);
+        card.appendChild(ta);
+        card.appendChild(st);
+        wrap.appendChild(card);
+      }
+      FT.wireCopyButtons(wrap);
+      results.classList.remove("hidden");
+      FT.fitCopyBoxes(results);
+      setBusy(false);
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      setBusy(false);
+      showPrompt("The content check could not run. Refresh the page and try again.");
+      results.classList.add("hidden");
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    resetMessages();
+    results.classList.add("hidden");
+    byId("areas").focus();
+  });
+
+  FT.wireCopyButtons(document);
+  FT.wireLeadForm({ tool: TOOL, formId: "lead-form", emailId: "lead-email", btnId: "lead-btn", msgId: "lead-msg", refusalId: "refusal", resultsId: "results" });
+})();
+</script>
+</body>
+</html>

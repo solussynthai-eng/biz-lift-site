@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Review Request Message Builder — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="review-request-message-builder"><div class="buy-text"><strong>Review and Reputation Management</strong><span>from €99 setup, then €49 a month &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="../../offers.html#review-management" aria-label="Buy Review and Reputation Management">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>Review Request Message Builder</h1>
+    <p class="sub">Write three short messages to ask a happy customer for a Google review, plus one reminder message for three days later. Every message uses the review link you paste. Nothing is sent from this page.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Fill in the customer and job details, paste your Google review link, press <strong>Write my review requests</strong>, then copy any message you want to send. Nothing is sent from this page.</p>
+  <p class="service-line">The paid service for this is <strong>Review and Reputation Management</strong>: from €99 setup, then €49 a month.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your review request details</h2>
+    <form id="request-form" novalidate autocomplete="off">
+      <div class="grid2">
+        <label class="field" for="customer-name"><span>Customer name</span>
+          <input id="customer-name" name="customer-name" type="text" maxlength="200" placeholder="Mary O'Brien" required>
+        </label>
+        <label class="field" for="job-done"><span>Job done</span>
+          <input id="job-done" name="job-done" type="text" maxlength="300" placeholder="replaced a burst pipe" required>
+          <span class="hint">A few plain words, like replaced a burst pipe or new shop website.</span>
+        </label>
+        <label class="field" for="staff-name"><span>Staff member</span>
+          <input id="staff-name" name="staff-name" type="text" maxlength="120" placeholder="Sean" required>
+        </label>
+        <label class="field" for="business-name"><span>Your business name</span>
+          <input id="business-name" name="business-name" type="text" maxlength="300" value="Biz Lift AI Solutions" placeholder="Biz Lift AI Solutions" required>
+        </label>
+        <label class="field" for="send-by"><span>Send by</span>
+          <select id="send-by" name="send-by" required>
+            <option value="text" selected>Text message</option>
+            <option value="email">Email</option>
+            <option value="whatsapp">WhatsApp</option>
+          </select>
+        </label>
+        <label class="field" for="review-link"><span>Google review link</span>
+          <input id="review-link" name="review-link" type="url" maxlength="500" placeholder="https://g.page/r/your-link/review" required>
+          <span class="hint">Paste your real Google review link here. It starts with https:// and comes from your Google Business Profile.</span>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="write-btn" type="submit">Write my review requests</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your three review requests and one reminder</h2>
+    <p class="guided-note">Every message contains the review link you typed. Nothing is sent from this page. Copy each message and send it from your own phone or email app.</p>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>1. Review request — short and friendly</h3>
+        <button class="btn ghost" type="button" data-copy="request-msg-1" data-status="request-copy-1">Copy message</button>
+      </div>
+      <p class="when" id="request-when-1"></p>
+      <textarea class="copybox" id="request-msg-1" rows="8" readonly aria-label="Short review request message for the day of the job"></textarea>
+      <p class="copy-status" id="request-copy-1" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>2. Review request — job-focused</h3>
+        <button class="btn ghost" type="button" data-copy="request-msg-2" data-status="request-copy-2">Copy message</button>
+      </div>
+      <p class="when" id="request-when-2"></p>
+      <textarea class="copybox" id="request-msg-2" rows="8" readonly aria-label="Job-focused review request message for the next day"></textarea>
+      <p class="copy-status" id="request-copy-2" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>3. Review request — personal from the staff member</h3>
+        <button class="btn ghost" type="button" data-copy="request-msg-3" data-status="request-copy-3">Copy message</button>
+      </div>
+      <p class="when" id="request-when-3"></p>
+      <textarea class="copybox" id="request-msg-3" rows="8" readonly aria-label="Personal review request message from the staff member"></textarea>
+      <p class="copy-status" id="request-copy-3" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>4. Reminder message — three days later</h3>
+        <button class="btn ghost" type="button" data-copy="request-reminder" data-status="request-copy-4">Copy reminder</button>
+      </div>
+      <p class="when" id="request-when-4"></p>
+      <textarea class="copybox" id="request-reminder" rows="8" readonly aria-label="Reminder message to send three days later"></textarea>
+      <p class="copy-status" id="request-copy-4" role="status"></p>
+    </article>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to handle your reviews for you every month? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Review and Reputation Management</strong> — from €99 setup, then €49 a month.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Type the customer name, the job done and the staff member's name. Your business name is already filled in as Biz Lift AI Solutions. Change it if you need to.</li>
+      <li>Pick how you will send the message: <strong>Text message</strong>, <strong>Email</strong> or <strong>WhatsApp</strong>.</li>
+      <li>Paste your real Google review link from your Google Business Profile. It starts with https://, like https://g.page/r/your-link/review.</li>
+      <li>Press <strong>Write my review requests</strong>. You get three short requests and one reminder message for three days later. Every message contains your review link.</li>
+      <li>Press <strong>Copy message</strong> or <strong>Copy reminder</strong>, then paste it into your own phone or email app. Copy does not send anything.</li>
+      <li>If you want Biz Lift to handle your reviews for you every month, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>The paid service is <strong>Review and Reputation Management</strong>: from €99 setup, then €49 a month. It helps you get Google reviews from happy customers and drafts polite replies to new ones.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../local-keyword-planner/index.html">Local Keyword Planner</a>
+      <a class="btn ghost" href="../social-calendar-builder/index.html">30-Day Social Calendar Builder</a>
+      <a class="btn ghost" href="../quote-calculator/index.html">Quote Calculator</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "review-request-message-builder";
+  var DEFAULT_BIZ = "Biz Lift AI Solutions";
+  var form = document.getElementById("request-form");
+  var writeBtn = document.getElementById("write-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formMsg = document.getElementById("form-msg");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+  var writeLabel = writeBtn.textContent;
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+  function clean(raw) { return String(raw || "").trim().replace(/\s+/g, " "); }
+  function hasLetters(s) { return /[A-Za-z]/.test(s); }
+  function setBusy(busy) {
+    writeBtn.disabled = busy;
+    writeBtn.textContent = busy ? "Checking…" : writeLabel;
+  }
+  function showPrompt(text, fieldId) {
+    formMsg.textContent = text;
+    if (fieldId) { byId(fieldId).focus(); }
+  }
+  function resetMessages() {
+    formMsg.textContent = "";
+    refusal.classList.add("hidden");
+  }
+  function maskLink(link) { return link; }
+
+  function buildMessages(v) {
+    var name = v.customer;
+    var job = v.job;
+    var staff = v.staff;
+    var biz = v.business;
+    var link = v.link;
+    var isEmail = v.channel === "email";
+    var signShort = "Thanks,\n" + staff;
+    var signEmail = "Thanks,\n" + staff + "\n" + biz;
+    function wrap(subject, body) {
+      if (isEmail) {
+        return "Subject: " + subject + "\n\n" + body + "\n\n" + signEmail;
+      }
+      return body + "\n\n" + signShort;
+    }
+    var m1 = wrap("A quick favour, " + name,
+      "Hi " + name + ",\n\nThank you for choosing " + biz + " for the job: " + job + ". If you have a minute, would you leave us a Google review? Here is the link: " + maskLink(link));
+    var m2 = wrap("Thank you from " + biz,
+      "Hi " + name + ",\n\nThanks again for choosing " + biz + ". I hope you are happy with the work: " + job + ". A short Google review would mean a lot to us. Here is the link: " + maskLink(link));
+    var m3 = wrap(staff + " from " + biz,
+      "Hi " + name + ",\n\n" + staff + " here from " + biz + ". Thank you again for letting us help with the job: " + job + ". If you were happy with the service, would you mind leaving a quick Google review? Here is the link: " + maskLink(link));
+    var m4 = wrap("Quick reminder about your Google review",
+      "Hi " + name + ",\n\nJust a friendly reminder about the Google review link I sent a few days ago: " + maskLink(link) + ". No pressure at all.");
+    return [m1, m2, m3, m4];
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      customer: clean(val("customer-name")),
+      job: FT.cleanPhrase(val("job-done")),
+      staff: clean(val("staff-name")),
+      business: clean(val("business-name")),
+      channel: val("send-by"),
+      link: String(byId("review-link").value || "").trim()
+    };
+
+    setBusy(true);
+    FT.guardCheck(TOOL, [raw.customer, raw.job, raw.staff, raw.business, raw.link].join("\n")).then(function (check) {
+      if (!check.ok) {
+        setBusy(false);
+        results.classList.add("hidden");
+        showPrompt(check.error || "The content check could not run. Refresh the page and try again.");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(false);
+        refusal.classList.remove("hidden");
+        results.classList.add("hidden");
+        return;
+      }
+      if (!raw.customer) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the customer name, like Mary O'Brien.", "customer-name"); return; }
+      if (!hasLetters(raw.customer)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the customer name in letters, like Mary O'Brien.", "customer-name"); return; }
+      if (!raw.job) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the job done, like replaced a burst pipe.", "job-done"); return; }
+      if (!hasLetters(raw.job)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the job done in words, like replaced a burst pipe.", "job-done"); return; }
+      if (!raw.staff) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the staff member's name, like Sean.", "staff-name"); return; }
+      if (!hasLetters(raw.staff)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the staff member's name in letters, like Sean.", "staff-name"); return; }
+      if (!raw.business) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name, like Biz Lift AI Solutions.", "business-name"); return; }
+      if (!hasLetters(raw.business)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name in letters, like Biz Lift AI Solutions.", "business-name"); return; }
+      if (raw.channel !== "text" && raw.channel !== "email" && raw.channel !== "whatsapp") { setBusy(false); results.classList.add("hidden"); showPrompt("Please pick how you will send the message: Text message, Email or WhatsApp.", "send-by"); return; }
+      if (!raw.link) { setBusy(false); results.classList.add("hidden"); showPrompt("Please paste your Google review link first, like https://g.page/r/your-link/review.", "review-link"); return; }
+      if (raw.link.length > 500 || !/^https?:\/\/[^\s]+\.[^\s]+$/i.test(raw.link)) {
+        setBusy(false); results.classList.add("hidden");
+        showPrompt("That review link does not look like a full web link. Paste the link Google gave you, like https://g.page/r/your-link/review.", "review-link");
+        return;
+      }
+
+      var v = {
+        customer: FT.titleCaseName(raw.customer),
+        job: raw.job,
+        staff: FT.titleCaseName(raw.staff),
+        business: FT.cleanBusinessName(raw.business) || DEFAULT_BIZ,
+        channel: raw.channel,
+        link: raw.link
+      };
+      var out = buildMessages(v);
+      var how = raw.channel === "email" ? "Email" : (raw.channel === "whatsapp" ? "WhatsApp" : "Text message");
+      byId("request-when-1").textContent = "Send by " + how + " on the day you finish the job.";
+      byId("request-when-2").textContent = "Send by " + how + " the next day.";
+      byId("request-when-3").textContent = "Send by " + how + " two days later.";
+      byId("request-when-4").textContent = "Send by " + how + " three days after the first message.";
+      var ids = ["request-msg-1", "request-msg-2", "request-msg-3", "request-reminder"];
+      for (var i = 0; i < 4; i++) {
+        byId(ids[i]).value = out[i];
+        var st = byId("request-copy-" + (i + 1));
+        st.textContent = ""; st.className = "copy-status";
+      }
+      results.classList.remove("hidden");
+      FT.fitCopyBoxes(results);
+      setBusy(false);
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      setBusy(false);
+      showPrompt("The content check could not run. Refresh the page and try again.");
+      results.classList.add("hidden");
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    byId("business-name").value = DEFAULT_BIZ;
+    byId("send-by").value = "text";
+    resetMessages();
+    results.classList.add("hidden");
+    byId("customer-name").focus();
+  });
+
+  FT.wireCopyButtons(document);
+  FT.wireLeadForm({ tool: TOOL, formId: "lead-form", emailId: "lead-email", btnId: "lead-btn", msgId: "lead-msg", refusalId: "refusal", resultsId: "results" });
+})();
+</script>
+</body>
+</html>

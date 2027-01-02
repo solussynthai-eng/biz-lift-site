@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Review Reply Writer — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="review-reply-writer"><div class="buy-text"><strong>Review and Reputation Management</strong><span>from €99 setup, then €49 a month &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="../../offers.html#review-management" aria-label="Buy Review and Reputation Management">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>Review Reply Writer</h1>
+    <p class="sub">Paste a customer review and get two ready replies: a public reply, and a private follow-up message for a bad review. Nothing is sent from this page.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Paste the review, pick the star rating and the tone, type the reviewer's first name and your business name, then press <strong>Write my two replies</strong>. Copy the reply you want. Nothing is sent from this page.</p>
+  <p class="service-line">The paid service for this is <strong>Review and Reputation Management</strong>: from €99 setup, then €49 a month.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your review details</h2>
+    <form id="review-form" novalidate autocomplete="off">
+      <div class="grid2">
+        <label class="field" for="review-text" style="grid-column:1 / -1"><span>Customer review</span>
+          <textarea id="review-text" name="review-text" maxlength="4000" placeholder="The job was done well and on time. Thank you." required></textarea>
+          <span class="hint">Paste the review words here, like: The job was done well and on time. Thank you.</span>
+        </label>
+        <label class="field" for="star-rating"><span>Star rating</span>
+          <select id="star-rating" name="star-rating" required>
+            <option value="" selected>Pick a star rating</option>
+            <option value="5">5 stars</option>
+            <option value="4">4 stars</option>
+            <option value="3">3 stars</option>
+            <option value="2">2 stars</option>
+            <option value="1">1 star</option>
+          </select>
+        </label>
+        <label class="field" for="tone"><span>Tone</span>
+          <select id="tone" name="tone" required>
+            <option value="warm" selected>Warm</option>
+            <option value="short">Short</option>
+          </select>
+        </label>
+        <label class="field" for="reviewer-name"><span>Reviewer's first name</span>
+          <input id="reviewer-name" name="reviewer-name" type="text" maxlength="120" placeholder="Mary" required>
+        </label>
+        <label class="field" for="business-name"><span>Your business name</span>
+          <input id="business-name" name="business-name" type="text" maxlength="300" value="Biz Lift AI Solutions" placeholder="Biz Lift AI Solutions" required>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="write-btn" type="submit">Write my two replies</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your two replies</h2>
+    <p class="bad-review-note">For a bad review (1 or 2 stars): the replies never argue and never admit legal liability. They offer a way to take the talk off the public page: phone 00353 0868212867 or email hello@bizliftaisolutions.ie.</p>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3 id="public-title">1. Public reply</h3>
+        <button class="btn ghost" type="button" data-copy="public-reply" data-status="public-copy-status">Copy public reply</button>
+      </div>
+      <p class="when" id="public-when"></p>
+      <textarea class="copybox" id="public-reply" rows="11" readonly aria-label="Public reply to the customer review"></textarea>
+      <p class="copy-status" id="public-copy-status" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3 id="private-title">2. Private follow-up message</h3>
+        <button class="btn ghost" type="button" data-copy="private-followup" data-status="private-copy-status">Copy private message</button>
+      </div>
+      <p class="when" id="private-when"></p>
+      <textarea class="copybox" id="private-followup" rows="10" readonly aria-label="Private follow-up message for the customer"></textarea>
+      <p class="copy-status" id="private-copy-status" role="status"></p>
+    </article>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to handle your reviews for you every month? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Review and Reputation Management</strong> — from €99 setup, then €49 a month.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Paste the customer review into the review box. Pick the star rating from 1 to 5 stars.</li>
+      <li>Pick <strong>Warm</strong> for a fuller reply, or <strong>Short</strong> for a few lines.</li>
+      <li>Type the reviewer's first name and your business name. Your business name is already filled in as Biz Lift AI Solutions. Change it if you need to.</li>
+      <li>Press <strong>Write my two replies</strong>. You get a public reply for the review page, and a private follow-up message to send privately.</li>
+      <li>For a 1 or 2 star review, the replies stay calm. They never argue and never admit legal liability. They invite the customer to call 00353 0868212867 or email hello@bizliftaisolutions.ie, away from the public page.</li>
+      <li>Press <strong>Copy public reply</strong> or <strong>Copy private message</strong>, then paste it where you need it. Copy does not send anything.</li>
+      <li>If you want Biz Lift to handle your reviews for you every month, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>The paid service is <strong>Review and Reputation Management</strong>: from €99 setup, then €49 a month. It helps you get Google reviews from happy customers and drafts polite replies to new ones.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../review-request-message-builder/index.html">Review Request Message Builder</a>
+      <a class="btn ghost" href="../local-keyword-planner/index.html">Local Keyword Planner</a>
+      <a class="btn ghost" href="../social-calendar-builder/index.html">30-Day Social Calendar Builder</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "review-reply-writer";
+  var DEFAULT_BIZ = "Biz Lift AI Solutions";
+  var PHONE = "00353 0868212867";
+  var EMAIL = "hello@bizliftaisolutions.ie";
+  var form = document.getElementById("review-form");
+  var writeBtn = document.getElementById("write-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formMsg = document.getElementById("form-msg");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+  var writeLabel = writeBtn.textContent;
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+  function clean(raw) { return String(raw || "").trim().replace(/\s+/g, " "); }
+  function hasLetters(s) { return /[A-Za-z]/.test(s); }
+  function setBusy(busy) {
+    writeBtn.disabled = busy;
+    writeBtn.textContent = busy ? "Checking…" : writeLabel;
+  }
+  function showPrompt(text, fieldId) {
+    formMsg.textContent = text;
+    if (fieldId) { byId(fieldId).focus(); }
+  }
+  function resetMessages() {
+    formMsg.textContent = "";
+    refusal.classList.add("hidden");
+  }
+
+  function buildReplies(v) {
+    var name = v.reviewer;
+    var biz = v.business;
+    var warm = v.tone === "warm";
+    var rating = v.rating;
+    var bad = rating <= 2;
+    var mixed = rating === 3;
+    var publicReply, privateMsg, privateTitle, privateWhen, publicWhen;
+
+    if (bad) {
+      publicWhen = "Post this under the review on your public page. It does not argue and does not admit legal liability. It invites the customer to talk off the public page.";
+      if (warm) {
+        publicReply = "Hi " + name + ",\n\nThank you for taking the time to leave a review. I am sorry to read that you were not happy with your experience with " + biz + ". We take your feedback seriously and I would like to understand what happened. Please call us on " + PHONE + " or email " + EMAIL + " so we can talk about this directly, away from the public page.\n\nKind regards,\n" + biz;
+      } else {
+        publicReply = "Hi " + name + ",\n\nThank you for your review. I am sorry you were unhappy with " + biz + ". Please call " + PHONE + " or email " + EMAIL + " so we can talk about this directly, away from the public page.\n\nKind regards,\n" + biz;
+      }
+      privateTitle = "2. Private follow-up message — for a bad review";
+      privateWhen = "Send this as a private message or email to the customer. Do not post it on the public page. It offers a way to talk privately, away from the public page.";
+      if (warm) {
+        privateMsg = "Hi " + name + ",\n\nI am writing from " + biz + " about your review. I am sorry you were unhappy, and I would like to talk this through with you privately, away from the public page, so I can understand what happened. Please call me on " + PHONE + " or email " + EMAIL + " at a time that suits you.\n\nThank you,\n" + biz;
+      } else {
+        privateMsg = "Hi " + name + ",\n\nI am writing from " + biz + " about your review. I am sorry you were unhappy. Please call " + PHONE + " or email " + EMAIL + " so we can talk privately, away from the public page.\n\nThank you,\n" + biz;
+      }
+    } else if (mixed) {
+      publicWhen = "Post this under the review on your public page. It stays calm and invites the customer to talk directly.";
+      if (warm) {
+        publicReply = "Hi " + name + ",\n\nThank you for your review. I am sorry that your experience with " + biz + " was not fully what you hoped for. We read every comment and would like to learn more. Please call us on " + PHONE + " or email " + EMAIL + " so we can talk directly.\n\nKind regards,\n" + biz;
+      } else {
+        publicReply = "Hi " + name + ",\n\nThank you for your review. I am sorry your experience with " + biz + " was not fully what you hoped for. Please call " + PHONE + " or email " + EMAIL + " so we can talk directly.\n\nKind regards,\n" + biz;
+      }
+      privateTitle = "2. Private follow-up message — for a 3 star review";
+      privateWhen = "Send this as a private message or email if you would like to learn more. Do not post it on the public page.";
+      if (warm) {
+        privateMsg = "Hi " + name + ",\n\nI am writing from " + biz + " about your review. Thank you for the feedback. I would like to understand what we could do better, so please call me on " + PHONE + " or email " + EMAIL + " at a time that suits you.\n\nThank you,\n" + biz;
+      } else {
+        privateMsg = "Hi " + name + ",\n\nI am writing from " + biz + " about your review. Thank you for the feedback. Please call " + PHONE + " or email " + EMAIL + " if you would like to tell us more.\n\nThank you,\n" + biz;
+      }
+    } else {
+      publicWhen = "Post this under the review on your public page.";
+      if (warm) {
+        publicReply = "Hi " + name + ",\n\nThank you so much for your review and rating. We really appreciate you taking the time to share it. If you ever need " + biz + " again, please call us on " + PHONE + " or email " + EMAIL + ".\n\nKind regards,\n" + biz;
+      } else {
+        publicReply = "Hi " + name + ",\n\nThank you for your review and rating. We appreciate you taking the time to share it.\n\nKind regards,\n" + biz;
+      }
+      privateTitle = "2. Private follow-up message — thank you";
+      privateWhen = "Send this as a private message or email if you want to thank the customer directly. It is not needed on the public page.";
+      if (warm) {
+        privateMsg = "Hi " + name + ",\n\nThank you again for your review. It is good to know you were happy with " + biz + ". If you ever need us again, please call " + PHONE + " or email " + EMAIL + ".\n\nThank you,\n" + biz;
+      } else {
+        privateMsg = "Hi " + name + ",\n\nThank you again for your review of " + biz + ". We appreciate it.\n\nThank you,\n" + biz;
+      }
+    }
+    return { publicReply: publicReply, privateMsg: privateMsg, privateTitle: privateTitle, privateWhen: privateWhen, publicWhen: publicWhen };
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      review: String(byId("review-text").value || "").trim(),
+      rating: val("star-rating"),
+      tone: val("tone"),
+      reviewer: clean(val("reviewer-name")),
+      business: clean(val("business-name"))
+    };
+
+    setBusy(true);
+    FT.guardCheck(TOOL, [raw.review, raw.reviewer, raw.business].join("\n")).then(function (check) {
+      if (!check.ok) {
+        setBusy(false);
+        results.classList.add("hidden");
+        showPrompt(check.error || "The content check could not run. Refresh the page and try again.");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(false);
+        refusal.classList.remove("hidden");
+        results.classList.add("hidden");
+        return;
+      }
+      if (!raw.review) { setBusy(false); results.classList.add("hidden"); showPrompt("Please paste the customer review first, like: The job was done well and on time. Thank you.", "review-text"); return; }
+      if (!hasLetters(raw.review)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please paste the customer review in words, like: The job was done well and on time. Thank you.", "review-text"); return; }
+      if (!raw.rating || !/^[1-5]$/.test(raw.rating)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please pick the star rating, from 1 star to 5 stars.", "star-rating"); return; }
+      if (raw.tone !== "warm" && raw.tone !== "short") { setBusy(false); results.classList.add("hidden"); showPrompt("Please pick the tone: Warm or Short.", "tone"); return; }
+      if (!raw.reviewer) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the reviewer's first name, like Mary.", "reviewer-name"); return; }
+      if (!hasLetters(raw.reviewer)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the reviewer's first name in letters, like Mary.", "reviewer-name"); return; }
+      if (!raw.business) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name, like Biz Lift AI Solutions.", "business-name"); return; }
+      if (!hasLetters(raw.business)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name in letters, like Biz Lift AI Solutions.", "business-name"); return; }
+
+      var v = {
+        review: raw.review,
+        rating: parseInt(raw.rating, 10),
+        tone: raw.tone,
+        reviewer: FT.titleCaseName(raw.reviewer),
+        business: FT.cleanBusinessName(raw.business) || DEFAULT_BIZ
+      };
+      var out = buildReplies(v);
+      var rating = v.rating;
+      byId("public-title").textContent = "1. Public reply — " + (rating <= 2 ? "bad review" : (rating === 3 ? "3 star review" : "good review")) + " — " + (v.tone === "warm" ? "Warm" : "Short");
+      byId("public-when").textContent = out.publicWhen;
+      byId("public-reply").value = out.publicReply;
+      byId("private-title").textContent = out.privateTitle;
+      byId("private-when").textContent = out.privateWhen;
+      byId("private-followup").value = out.privateMsg;
+      byId("public-copy-status").textContent = ""; byId("public-copy-status").className = "copy-status";
+      byId("private-copy-status").textContent = ""; byId("private-copy-status").className = "copy-status";
+      results.classList.remove("hidden");
+      FT.fitCopyBoxes(results);
+      setBusy(false);
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      setBusy(false);
+      showPrompt("The content check could not run. Refresh the page and try again.");
+      results.classList.add("hidden");
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    byId("business-name").value = DEFAULT_BIZ;
+    byId("tone").value = "warm";
+    byId("star-rating").value = "";
+    resetMessages();
+    results.classList.add("hidden");
+    byId("review-text").focus();
+  });
+
+  FT.wireCopyButtons(document);
+  FT.wireLeadForm({ tool: TOOL, formId: "lead-form", emailId: "lead-email", btnId: "lead-btn", msgId: "lead-msg", refusalId: "refusal", resultsId: "results" });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Price Increase Letter Writer — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="price-increase-letter-writer"><div class="buy-text"><strong>Copywriting</strong><span>from €59 per page &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="../../offers.html#copywriting" aria-label="Buy Copywriting">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>Price Increase Letter Writer</h1>
+    <p class="sub">Tool for plumbers, electricians, builders, cleaners, gardeners and mobile services. Type your business name, what is going up, the old price, the new price, the start date and your reason in your own words. Get a short email and a short text version for regular customers. It never invents a reason or an apology. Nothing is sent from this page.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Type what is going up, the old and new price, the start date and your reason. Press <strong>Write my price messages</strong>. Copy the email or the text. Nothing is sent from this page.</p>
+  <p class="bad-review-note">Plain note: this is not legal advice. The owner's solicitor must check wording where it applies.</p>
+  <p class="service-line">The paid service for this is <strong>Copywriting</strong>: from €59 per page.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your price change</h2>
+    <form id="increase-form" novalidate autocomplete="off">
+      <div class="grid2">
+        <label class="field" for="business-name"><span>Business name</span>
+          <input id="business-name" name="business-name" type="text" maxlength="200" value="Biz Lift AI Solutions" placeholder="Bray Plumbing" required>
+          <span class="hint">The name you want customers to see, like Bray Plumbing.</span>
+        </label>
+        <label class="field" for="what-up"><span>What is going up</span>
+          <input id="what-up" name="what-up" type="text" maxlength="120" placeholder="hourly call-out rate" required>
+          <span class="hint">A few plain words, like hourly call-out rate or boiler service price.</span>
+        </label>
+        <label class="field" for="old-price"><span>Old price</span>
+          <input id="old-price" name="old-price" type="text" maxlength="40" placeholder="€80" required>
+          <span class="hint">The price customers paid before, like €80 or €80 an hour.</span>
+        </label>
+        <label class="field" for="new-price"><span>New price</span>
+          <input id="new-price" name="new-price" type="text" maxlength="40" placeholder="€95" required>
+          <span class="hint">The new price, like €95 or €95 an hour.</span>
+        </label>
+        <label class="field" for="start-date"><span>Start date</span>
+          <input id="start-date" name="start-date" type="text" maxlength="60" placeholder="1 March 2027" required>
+          <span class="hint">The date the new price starts, like 1 March 2027 or 01/03/2027.</span>
+        </label>
+        <label class="field" for="reason" style="grid-column:1 / -1"><span>Reason in your own words (optional)</span>
+          <textarea id="reason" name="reason" rows="3" maxlength="300" placeholder="our insurance and fuel costs have gone up"></textarea>
+          <span class="hint">Type the reason in your own words. Leave it blank if you do not want to give a reason. The tool never invents a reason or an apology.</span>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="write-btn" type="submit">Write my price messages</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your price increase messages</h2>
+    <p class="guided-note" id="results-note">These messages use only the details you typed. They never invent a reason or an apology. Check the prices and start date before you send.</p>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>1. Short email for regular customers</h3>
+        <button class="btn ghost" type="button" data-copy="increase-email" data-status="increase-email-status">Copy email</button>
+      </div>
+      <p class="when">A short email with the old price, the new price and the start date.</p>
+      <textarea class="copybox" id="increase-email" rows="12" readonly aria-label="Price increase email for regular customers"></textarea>
+      <p class="copy-status" id="increase-email-status" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>2. Short text for regular customers</h3>
+        <button class="btn ghost" type="button" data-copy="increase-text" data-status="increase-text-status">Copy text</button>
+      </div>
+      <p class="when">A short text version. Character count: <span class="count-pill" id="count-text">0 / 160</span></p>
+      <textarea class="copybox" id="increase-text" rows="4" readonly aria-label="Price increase text for regular customers"></textarea>
+      <p class="copy-status" id="increase-text-status" role="status"></p>
+    </article>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to write clear price letters for your business? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Copywriting</strong> — from €59 per page.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Type your business name, like Bray Plumbing.</li>
+      <li>Type what is going up, like hourly call-out rate or boiler service price.</li>
+      <li>Type the old price, like €80 or €80 an hour.</li>
+      <li>Type the new price, like €95 or €95 an hour.</li>
+      <li>Type the start date, like 1 March 2027 or 01/03/2027.</li>
+      <li>If you want to give a reason, type it in your own words, like our insurance and fuel costs have gone up. Leave it blank if you do not want to give a reason. The tool never invents a reason, and it never adds an apology.</li>
+      <li>Press <strong>Write my price messages</strong>. You get a short email and a short text version for regular customers.</li>
+      <li>Check the old price, new price and start date before you send. The tool uses only the details you typed.</li>
+      <li>Press a copy button, then paste the message into your email or phone. Copy does not send anything.</li>
+      <li>If you want Biz Lift to write clear price letters for your business, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>Plain note: this is not legal advice. The owner's solicitor must check wording where it applies.</p>
+    <p>The paid service is <strong>Copywriting</strong>: from €59 per page. It writes clear words for your business.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../service-area-page-writer/index.html">Service Area Page Writer</a>
+      <a class="btn ghost" href="../job-cost-profit-checker/index.html">Job Cost and Profit Checker</a>
+      <a class="btn ghost" href="../simple-terms-conditions-starter/index.html">Simple Terms and Conditions Starter</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "price-increase-letter-writer";
+  var form = document.getElementById("increase-form");
+  var writeBtn = document.getElementById("write-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formMsg = document.getElementById("form-msg");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+  var writeLabel = writeBtn.textContent;
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+  function clean(raw) { return String(raw || "").trim().replace(/\s+/g, " "); }
+  function hasLetters(s) { return /[A-Za-z]/.test(s); }
+  function hasAlphaNum(s) { return /[A-Za-z0-9]/.test(s); }
+  function hasDigit(s) { return /\d/.test(s); }
+  function setBusy(busy) { writeBtn.disabled = busy; writeBtn.textContent = busy ? "Checking…" : writeLabel; }
+  function showPrompt(text, fieldId) { formMsg.textContent = text; if (fieldId) { byId(fieldId).focus(); } }
+  function resetMessages() { formMsg.textContent = ""; refusal.classList.add("hidden"); }
+
+  function clipWords(text, max) {
+    var s = clean(text);
+    if (s.length <= max) { return s; }
+    var cut = s.slice(0, max);
+    var sp = cut.lastIndexOf(" ");
+    if (sp >= Math.floor(max * 0.5)) { cut = cut.slice(0, sp); }
+    cut = cut.replace(/[\s,;:\-–—|.]+$/g, "");
+    return cut.slice(0, max);
+  }
+  function render(tpl, v) {
+    return tpl.replace(/\{biz\}/g, v.biz).replace(/\{what\}/g, v.what).replace(/\{old\}/g, v.oldPrice)
+      .replace(/\{new\}/g, v.newPrice).replace(/\{start\}/g, v.start).replace(/\{reason\}/g, v.reasonPart);
+  }
+  function makeText(v, max) {
+    var full = "Hi from {biz}. Our {what} goes from {old} to {new} from {start}.{reason} Thank you.";
+    var short = "Hi from {biz}. {what}: {old} to {new} from {start}.{reason}";
+    var limits = [999, 80, 55, 38, 26, 18, 12];
+    var i, j, lim, vv, out, r;
+    for (i = 0; i < limits.length; i++) {
+      lim = limits[i];
+      r = clipWords(v.reasonText, lim);
+      vv = {
+        biz: clipWords(v.biz, lim), what: clipWords(v.what, lim), oldPrice: clipWords(v.oldPrice, Math.min(lim, 60)),
+        newPrice: clipWords(v.newPrice, Math.min(lim, 60)), start: clipWords(v.start, Math.min(lim, 40)),
+        reasonPart: r ? " " + r + "." : ""
+      };
+      out = clean(render(full, vv));
+      if (out.length <= max) { return out; }
+    }
+    var slimits = [60, 40, 25, 15, 10];
+    for (j = 0; j < slimits.length; j++) {
+      lim = slimits[j];
+      r = clipWords(v.reasonText, lim);
+      vv = {
+        biz: clipWords(v.biz, lim), what: clipWords(v.what, lim), oldPrice: clipWords(v.oldPrice, lim),
+        newPrice: clipWords(v.newPrice, lim), start: clipWords(v.start, lim),
+        reasonPart: r ? " " + r + "." : ""
+      };
+      out = clean(render(short, vv));
+      if (out.length <= max) { return out; }
+    }
+    r = clipWords(v.reasonText, 0);
+    vv = {
+      biz: clipWords(v.biz, 12), what: clipWords(v.what, 15), oldPrice: clipWords(v.oldPrice, 12),
+      newPrice: clipWords(v.newPrice, 12), start: clipWords(v.start, 12), reasonPart: ""
+    };
+    out = clean(render(short, vv));
+    if (out.length > max - 1) { out = clipWords(out, max - 1); }
+    if (out && !/[.!?]$/.test(out)) { out += "."; }
+    return out.slice(0, max);
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      biz: clean(val("business-name")),
+      what: clean(val("what-up")),
+      oldPrice: clean(val("old-price")),
+      newPrice: clean(val("new-price")),
+      start: clean(val("start-date")),
+      reason: clean(val("reason")).replace(/[.]+$/, "")
+    };
+
+    setBusy(true);
+    FT.guardCheck(TOOL, [raw.biz, raw.what, raw.oldPrice, raw.newPrice, raw.start, raw.reason].join("\n")).then(function (check) {
+      if (!check.ok) {
+        setBusy(false); results.classList.add("hidden");
+        showPrompt(check.error || "The content check could not run. Refresh the page and try again.");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(false); refusal.classList.remove("hidden"); results.classList.add("hidden");
+        return;
+      }
+      if (!raw.biz) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name, like Bray Plumbing.", "business-name"); return; }
+      if (!hasLetters(raw.biz) || raw.biz.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name in words, like Bray Plumbing.", "business-name"); return; }
+      if (raw.biz.length > 200) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your business name under 200 letters, like Bray Plumbing.", "business-name"); return; }
+      if (!raw.what) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type what is going up, like hourly call-out rate.", "what-up"); return; }
+      if (!hasLetters(raw.what) || raw.what.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type what is going up in words, like hourly call-out rate.", "what-up"); return; }
+      if (raw.what.length > 120) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep it under 120 letters, like hourly call-out rate.", "what-up"); return; }
+      if (!raw.oldPrice) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the old price, like €80.", "old-price"); return; }
+      if (!hasDigit(raw.oldPrice) || raw.oldPrice.length > 40) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the old price with a number, like €80 or €80 an hour.", "old-price"); return; }
+      if (!raw.newPrice) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the new price, like €95.", "new-price"); return; }
+      if (!hasDigit(raw.newPrice) || raw.newPrice.length > 40) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the new price with a number, like €95 or €95 an hour.", "new-price"); return; }
+      if (!raw.start) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the start date, like 1 March 2027.", "start-date"); return; }
+      var dateCheck = FT.parseDate(raw.start, "start date");
+      if (!dateCheck.ok) { setBusy(false); results.classList.add("hidden"); showPrompt(dateCheck.error, "start-date"); return; }
+      if (raw.start.length > 60) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep the start date short, like 1 March 2027.", "start-date"); return; }
+      if (raw.reason && (!hasAlphaNum(raw.reason) || raw.reason.length < 2)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type the reason in words, like our insurance and fuel costs have gone up. Or leave it blank.", "reason"); return; }
+      if (raw.reason.length > 300) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep the reason under 300 letters, or leave it blank.", "reason"); return; }
+
+      var biz = FT.cleanBusinessName(raw.biz) || raw.biz;
+      var reasonSentence = raw.reason ? "The reason is: " + raw.reason + ".\n\n" : "";
+      var email = "Subject: Price update from " + biz + "\n\nHello,\n\nI am writing to let you know that our " + raw.what + " will change from " + raw.oldPrice + " to " + raw.newPrice + " from " + raw.start + ".\n\n" + reasonSentence + "Thank you for your custom.\n\n" + biz;
+      var text = makeText({ biz: biz, what: raw.what, oldPrice: raw.oldPrice, newPrice: raw.newPrice, start: raw.start, reasonText: raw.reason }, 160);
+
+      byId("increase-email").value = email;
+      byId("increase-email-status").textContent = "";
+      byId("increase-email-status").className = "copy-status";
+      byId("increase-text").value = text;
+      byId("count-text").textContent = text.length + " / 160";
+      byId("increase-text-status").textContent = "";
+      byId("increase-text-status").className = "copy-status";
+      results.classList.remove("hidden");
+      FT.fitCopyBoxes(results);
+      setBusy(false);
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      setBusy(false);
+      showPrompt("The content check could not run. Refresh the page and try again.");
+      results.classList.add("hidden");
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    resetMessages();
+    results.classList.add("hidden");
+    byId("what-up").focus();
+  });
+
+  FT.wireCopyButtons(document);
+  FT.wireLeadForm({ tool: TOOL, formId: "lead-form", emailId: "lead-email", btnId: "lead-btn", msgId: "lead-msg", refusalId: "refusal", resultsId: "results" });
+})();
+</script>
+</body>
+</html>

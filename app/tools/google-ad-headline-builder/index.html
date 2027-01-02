@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Google Ad Headline Builder — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="google-ad-headline-builder"><div class="buy-text"><strong>Google and Meta Ad Pack</strong><span>€199 one-off &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="../../offers.html#ad-pack" aria-label="Buy Google and Meta Ad Pack">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>Google Ad Headline Builder</h1>
+    <p class="sub">Type your business, town, what you sell and your main benefit. Get 15 headlines of 30 characters or fewer, 12 descriptions of 90 characters or fewer, and 10 keyword phrases for the ad group. Every line shows its character count. Nothing is published from this page.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Fill in the four boxes, press <strong>Build my ad lines</strong>, then check every character count and copy the lines you want. Copy does not publish anything.</p>
+  <p class="service-line">The paid service for this is <strong>Google and Meta Ad Pack</strong>: €199 one-off.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your ad details</h2>
+    <form id="ad-form" novalidate autocomplete="off">
+      <div class="grid2">
+        <label class="field" for="business-name"><span>Business name</span>
+          <input id="business-name" name="business-name" type="text" maxlength="200" value="Biz Lift AI Solutions" placeholder="Biz Lift AI Solutions" required>
+        </label>
+        <label class="field" for="town"><span>Town</span>
+          <input id="town" name="town" type="text" maxlength="80" placeholder="Bray" required>
+        </label>
+        <label class="field" for="what-sells"><span>What you sell</span>
+          <input id="what-sells" name="what-sells" type="text" maxlength="160" placeholder="website design" required>
+          <span class="hint">A few plain words, like website design or boiler repair.</span>
+        </label>
+        <label class="field" for="main-benefit"><span>Main benefit</span>
+          <input id="main-benefit" name="main-benefit" type="text" maxlength="160" placeholder="more local enquiries" required>
+          <span class="hint">What the customer gets, like more local enquiries or a tidy garden.</span>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="write-btn" type="submit">Build my ad lines</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your headlines, descriptions and keywords</h2>
+    <p class="guided-note">Every line is built only from the words you typed. The character count is shown beside every headline and description so you can see it fits. Nothing is published or sent from this page.</p>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>15 headlines — 30 characters or fewer</h3>
+        <button class="btn ghost" type="button" data-copy="ad-headlines" data-status="ad-headlines-status">Copy 15 headlines</button>
+      </div>
+      <ol class="ad-list" id="headlines-list"></ol>
+      <textarea class="copybox" id="ad-headlines" rows="15" readonly aria-label="15 Google ad headlines" style="margin-top:14px"></textarea>
+      <p class="copy-status" id="ad-headlines-status" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>12 descriptions — 90 characters or fewer</h3>
+        <button class="btn ghost" type="button" data-copy="ad-descriptions" data-status="ad-descriptions-status">Copy 12 descriptions</button>
+      </div>
+      <ol class="ad-list" id="descriptions-list"></ol>
+      <textarea class="copybox" id="ad-descriptions" rows="12" readonly aria-label="12 Google ad descriptions" style="margin-top:14px"></textarea>
+      <p class="copy-status" id="ad-descriptions-status" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>10 keyword phrases for the ad group</h3>
+        <button class="btn ghost" type="button" data-copy="ad-keywords" data-status="ad-keywords-status">Copy keywords</button>
+      </div>
+      <p class="when">Plain phrases built from your words. No search volumes are claimed.</p>
+      <textarea class="copybox" id="ad-keywords" rows="10" readonly aria-label="10 keyword phrases for the ad group"></textarea>
+      <p class="copy-status" id="ad-keywords-status" role="status"></p>
+    </article>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to write and set up your ads for you? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Google and Meta Ad Pack</strong> — €199 one-off.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Type your business name, your town, what you sell and your main benefit. Your business name is already filled in as Biz Lift AI Solutions. Change it if you need to.</li>
+      <li>Press <strong>Build my ad lines</strong>. You get 15 headlines, 12 descriptions and 10 keyword phrases. All of them use only your words.</li>
+      <li>Read the character count beside every headline and description. Every headline is 30 characters or fewer. Every description is 90 characters or fewer.</li>
+      <li>Press <strong>Copy 15 headlines</strong>, <strong>Copy 12 descriptions</strong> or <strong>Copy keywords</strong>, then paste the lines into your Google Ads account. Copy does not publish anything.</li>
+      <li>The tool does not check Google rules, bids, budgets or search volumes. Check your ads in Google Ads before you publish them.</li>
+      <li>If you want Biz Lift to write and set up your ads for you, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>The paid service is <strong>Google and Meta Ad Pack</strong>: €199 one-off. It is a ready-to-run set of Google and Meta ads, with the words, pictures and targeting, set up for you.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../customer-faq-builder/index.html">Customer FAQ Builder</a>
+      <a class="btn ghost" href="../website-content-check-up/index.html">Website Content Check-Up</a>
+      <a class="btn ghost" href="../privacy-notice-starter/index.html">Privacy Notice Starter</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "google-ad-headline-builder";
+  var DEFAULT_BIZ = "Biz Lift AI Solutions";
+  var form = document.getElementById("ad-form");
+  var writeBtn = document.getElementById("write-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formMsg = document.getElementById("form-msg");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+  var writeLabel = writeBtn.textContent;
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+  function clean(raw) { return String(raw || "").trim().replace(/\s+/g, " "); }
+  function hasLetters(s) { return /[A-Za-z]/.test(s); }
+  function setBusy(busy) {
+    writeBtn.disabled = busy;
+    writeBtn.textContent = busy ? "Checking…" : writeLabel;
+  }
+  function showPrompt(text, fieldId) {
+    formMsg.textContent = text;
+    if (fieldId) { byId(fieldId).focus(); }
+  }
+  function resetMessages() {
+    formMsg.textContent = "";
+    refusal.classList.add("hidden");
+  }
+
+  function clip(text, max) {
+    var s = clean(text);
+    if (s.length <= max) { return s; }
+    var cut = s.slice(0, max);
+    var sp = cut.lastIndexOf(" ");
+    if (sp >= Math.floor(max * 0.45)) { cut = cut.slice(0, sp); }
+    cut = cut.replace(/[\s,;:\-–—|]+$/g, "");
+    // Drop a dangling joining word at the end of a clipped line.
+    var m = cut.match(/\s+(?:in|for|with|to|from|about|at|on|and|or|a|an|the|your|our|you|we|is|are)$/i);
+    if (m) { cut = cut.slice(0, cut.length - m[0].length); }
+    return cut.replace(/[\s,;:\-–—|]+$/g, "").slice(0, max);
+  }
+  function render(tpl, v) {
+    return tpl.replace(/\{biz\}/g, v.biz).replace(/\{town\}/g, v.town).replace(/\{sell\}/g, v.sell).replace(/\{benefit\}/g, v.benefit);
+  }
+  function fill(templates, fallbacks, v, maxLen, count) {
+    var out = [], seen = {};
+    function add(cand) {
+      cand = clean(cand);
+      if (cand.length < 3 || cand.length > maxLen) { return false; }
+      var key = cand.toLowerCase();
+      if (seen[key]) { return false; }
+      seen[key] = true;
+      out.push(cand);
+      return true;
+    }
+    var i, j;
+    for (j = 0; j < templates.length && out.length < count; j++) {
+      add(render(templates[j], v));
+    }
+    var passes = [
+      { biz: clip(v.biz, 20), town: clip(v.town, 14), sell: clip(v.sell, 20), benefit: clip(v.benefit, 20) },
+      { biz: clip(v.biz, 14), town: clip(v.town, 10), sell: clip(v.sell, 14), benefit: clip(v.benefit, 14) }
+    ];
+    for (var p = 0; p < passes.length && out.length < count; p++) {
+      for (j = 0; j < templates.length && out.length < count; j++) {
+        add(clip(render(templates[j], passes[p]), maxLen));
+      }
+    }
+    for (j = 0; j < fallbacks.length && out.length < count; j++) {
+      add(fallbacks[j]);
+    }
+    return out.slice(0, count);
+  }
+
+  var HEADLINES = [
+    "{biz}",
+    "{sell} in {town}",
+    "Local {sell} in {town}",
+    "Need {sell} in {town}?",
+    "{sell} for {town}",
+    "{town} {sell}",
+    "Get {benefit}",
+    "{benefit}",
+    "{benefit} in {town}",
+    "Book {sell} in {town}",
+    "Get a quote in {town}",
+    "Message {biz}",
+    "Talk to {biz}",
+    "Call {biz}",
+    "{biz} in {town}",
+    "Ask about {sell} in {town}",
+    "Get a quote from {biz}",
+    "{sell} help in {town}",
+    "Your {sell} in {town}",
+    "Local {sell} for {town}",
+    "{sell} near you",
+    "Ask {biz} about {sell}",
+    "{town}'s local {sell}",
+    "Get a quote for {sell}",
+    "Message {biz} in {town}",
+    "Book {sell} today",
+    "Get help with {sell}",
+    "Get {benefit} in {town}",
+    "Find out about {sell}",
+    "Ask us about {sell}"
+  ];
+  var HEAD_FALLBACK = [
+    "Get a quote today",
+    "Message us today",
+    "Book an appointment",
+    "Talk to our team",
+    "Request a quote",
+    "Send us a message",
+    "Find out more",
+    "Get started today",
+    "Local service near you",
+    "See what we offer",
+    "Speak to our team",
+    "Ask us a question",
+    "Get clear answers",
+    "Local help for you",
+    "Ask for a quote",
+    "Message us for help"
+  ];
+  var DESCRIPTIONS = [
+    "{sell} in {town} from {biz}. Message us for a clear quote.",
+    "{biz} helps customers in {town} with {sell}. Send us a message.",
+    "Need {sell} in {town}? Get {benefit} with {biz}. Message us.",
+    "Local {sell} in {town}. Talk to {biz} about what you need.",
+    "Get {benefit} with {biz} in {town}. Message us for a quote.",
+    "{biz} offers {sell} in {town}. Call or message us for a quote.",
+    "Looking for {sell} in {town}? {biz} can help. Message us today.",
+    "Ask {biz} about {sell} in {town}. Ask us for the next step.",
+    "{sell} for customers in {town}. Contact {biz} for a quote.",
+    "Get a quote for {sell} in {town} from {biz}. Message us today.",
+    "{biz}: local {sell} in {town}. Send us a message to get started.",
+    "Tell {biz} what you need in {town}. Ask for a quote for {sell}.",
+    "Need help with {sell} in {town}? Message {biz} today.",
+    "Get {benefit}. Ask {biz} about {sell} in {town}.",
+    "Book {sell} in {town} with {biz}. Message us to ask for a quote.",
+    "{sell} in {town} for local customers. Contact {biz} today.",
+    "Message {biz} about {sell} in {town}. Ask us for the next step.",
+    "Call or message {biz} for {sell} in {town}. Ask for a quote.",
+    "Local {sell} from {biz} in {town}. Get {benefit}.",
+    "Get a clear quote for {sell} in {town} from {biz}."
+  ];
+  var DESC_FALLBACK = [
+    "Message us today to ask for a clear quote and the next step.",
+    "Local service you can ask about today. Send us a message.",
+    "Tell us what you need and ask for the next step.",
+    "Ask us a question today. We will tell you what to do next.",
+    "Get a quote from our local team. Message us today.",
+    "Local help for local customers. Send us a message.",
+    "Book a time that suits you. Message us to get started.",
+    "Ask about our services and get a clear answer.",
+    "Speak to our team today about what you need.",
+    "Get clear answers and a quote. Message us today.",
+    "Find out more about our services. Send us a message.",
+    "Local service in your area. Ask us for a quote today.",
+    "Tell us what you need. Ask us for a quote.",
+    "Ask a question about our services. Message us today."
+  ];
+
+  function buildKeywords(v) {
+    var s = v.sell.toLowerCase(), t = v.town.toLowerCase();
+    var raw = [
+      s + " " + t,
+      s + " in " + t,
+      s + " near me",
+      "local " + s + " " + t,
+      s + " quote " + t,
+      s + " prices " + t,
+      s + " company " + t,
+      "affordable " + s + " " + t,
+      s + " services " + t,
+      t + " " + s,
+      "find " + s + " " + t,
+      s + " help " + t,
+      "get " + s + " in " + t,
+      s + " " + t + " quote",
+      s + " " + t + " prices"
+    ];
+    var out = [], seen = {};
+    for (var i = 0; i < raw.length; i++) {
+      var k = clean(raw[i]).toLowerCase();
+      if (!k || seen[k]) { continue; }
+      seen[k] = true;
+      out.push(k);
+      if (out.length === 10) { break; }
+    }
+    return out;
+  }
+
+  function drawList(listId, items, maxLen) {
+    var ol = byId(listId);
+    ol.textContent = "";
+    for (var i = 0; i < items.length; i++) {
+      var li = document.createElement("li");
+      var txt = document.createElement("span");
+      txt.className = "ad-text";
+      var num = document.createElement("b");
+      num.textContent = (i + 1) + ".";
+      txt.appendChild(num);
+      txt.appendChild(document.createTextNode(items[i]));
+      var pill = document.createElement("span");
+      pill.className = "count-pill";
+      pill.textContent = items[i].length + " / " + maxLen;
+      li.appendChild(txt);
+      li.appendChild(pill);
+      ol.appendChild(li);
+    }
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      biz: clean(val("business-name")),
+      town: FT.cleanPhrase(val("town")),
+      sell: FT.cleanPhrase(val("what-sells")),
+      benefit: FT.cleanPhrase(val("main-benefit"))
+    };
+
+    setBusy(true);
+    FT.guardCheck(TOOL, [raw.biz, raw.town, raw.sell, raw.benefit].join("\n")).then(function (check) {
+      if (!check.ok) {
+        setBusy(false); results.classList.add("hidden");
+        showPrompt(check.error || "The content check could not run. Refresh the page and try again.");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(false); refusal.classList.remove("hidden"); results.classList.add("hidden");
+        return;
+      }
+      if (!raw.biz) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name, like Biz Lift AI Solutions.", "business-name"); return; }
+      if (!hasLetters(raw.biz)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name in letters, like Biz Lift AI Solutions.", "business-name"); return; }
+      if (raw.biz.length > 200) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your business name under 200 letters, like Biz Lift AI Solutions.", "business-name"); return; }
+      if (!raw.town) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your town, like Bray.", "town"); return; }
+      if (!hasLetters(raw.town) || raw.town.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your town in words, like Bray.", "town"); return; }
+      if (raw.town.length > 80) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your town under 80 letters, like Bray.", "town"); return; }
+      if (!raw.sell) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type what you sell, like website design.", "what-sells"); return; }
+      if (!hasLetters(raw.sell) || raw.sell.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type what you sell in words, like website design.", "what-sells"); return; }
+      if (raw.sell.length > 160) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep what you sell under 160 letters, like website design.", "what-sells"); return; }
+      if (!raw.benefit) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your main benefit, like more local enquiries.", "main-benefit"); return; }
+      if (!hasLetters(raw.benefit) || raw.benefit.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your main benefit in words, like more local enquiries.", "main-benefit"); return; }
+      if (raw.benefit.length > 160) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your main benefit under 160 letters, like more local enquiries.", "main-benefit"); return; }
+
+      var v = {
+        biz: FT.cleanBusinessName(raw.biz) || DEFAULT_BIZ,
+        town: FT.titleCaseName(raw.town),
+        sell: raw.sell,
+        benefit: raw.benefit
+      };
+      var headlines = fill(HEADLINES, HEAD_FALLBACK, v, 30, 15);
+      var descriptions = fill(DESCRIPTIONS, DESC_FALLBACK, v, 90, 12);
+      var keywords = buildKeywords(v);
+
+      drawList("headlines-list", headlines, 30);
+      drawList("descriptions-list", descriptions, 90);
+      byId("ad-headlines").value = headlines.join("\n");
+      byId("ad-descriptions").value = descriptions.join("\n");
+      byId("ad-keywords").value = keywords.join("\n");
+      var sts = ["ad-headlines-status", "ad-descriptions-status", "ad-keywords-status"];
+      for (var k = 0; k < sts.length; k++) { byId(sts[k]).textContent = ""; byId(sts[k]).className = "copy-status"; }
+      results.classList.remove("hidden");
+      FT.fitCopyBoxes(results);
+      setBusy(false);
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      setBusy(false);
+      showPrompt("The content check could not run. Refresh the page and try again.");
+      results.classList.add("hidden");
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    byId("business-name").value = DEFAULT_BIZ;
+    resetMessages();
+    results.classList.add("hidden");
+    byId("town").focus();
+  });
+
+  FT.wireCopyButtons(document);
+  FT.wireLeadForm({ tool: TOOL, formId: "lead-form", emailId: "lead-email", btnId: "lead-btn", msgId: "lead-msg", refusalId: "refusal", resultsId: "results" });
+})();
+</script>
+</body>
+</html>

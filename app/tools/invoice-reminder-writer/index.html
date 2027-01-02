@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Invoice Reminder Writer — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="invoice-reminder-writer"><div class="buy-text"><strong>Invoice Chaser</strong><span>€79 a month &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="../../offers.html#invoice-chaser" aria-label="Buy Invoice Chaser">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>Invoice Reminder Writer</h1>
+    <p class="sub">Write three ready invoice reminder emails from your own details. Nothing is sent from this page.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Fill in the boxes, press <strong>Write my three emails</strong>, then copy any email you want to send. Nothing is sent from this page.</p>
+  <p class="service-line">The paid service for this is <strong>Invoice Chaser</strong>: €79 a month, plus VAT and handling fees.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your invoice details</h2>
+    <form id="invoice-form" novalidate autocomplete="off">
+      <div class="grid2">
+        <label class="field" for="customer-name"><span>Customer name</span>
+          <input id="customer-name" name="customer-name" type="text" maxlength="400" placeholder="Mary O'Brien" required>
+        </label>
+        <label class="field" for="invoice-number"><span>Invoice number</span>
+          <input id="invoice-number" name="invoice-number" type="text" maxlength="80" placeholder="INV-1042" required>
+        </label>
+        <label class="field" for="amount"><span>Amount</span>
+          <input id="amount" name="amount" type="text" inputmode="decimal" maxlength="40" placeholder="1250.50" required>
+          <span class="hint">Type the amount in numbers, like 1250.50.</span>
+        </label>
+        <label class="field" for="currency"><span>Currency</span>
+          <select id="currency" name="currency" required>
+            <option value="EUR" selected>EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </label>
+        <label class="field" for="due-date"><span>Due date</span>
+          <input id="due-date" name="due-date" type="text" maxlength="40" placeholder="15/01/2027" required>
+          <span class="hint">Use day/month/year, like 15/01/2027, or 2027-01-15.</span>
+        </label>
+        <label class="field" for="tone"><span>Tone</span>
+          <select id="tone" name="tone" required>
+            <option value="friendly" selected>Friendly</option>
+            <option value="formal">Formal</option>
+          </select>
+        </label>
+        <label class="field" for="work" style="grid-column:1 / -1"><span>What the work was</span>
+          <input id="work" name="work" type="text" maxlength="400" placeholder="website redesign" required>
+          <span class="hint">Short words for the job, like website redesign or kitchen fitting.</span>
+        </label>
+        <label class="field" for="sender" style="grid-column:1 / -1"><span>Your business name</span>
+          <input id="sender" name="sender" type="text" maxlength="300" value="Biz Lift AI Solutions" required>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="write-btn" type="submit">Write my three emails</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="error" id="form-error" role="alert"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your three emails</h2>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>1. Polite reminder — three days before the due date</h3>
+        <button class="btn ghost" type="button" data-copy="invoice-email-1" data-status="invoice-copy-1">Copy email</button>
+      </div>
+      <p class="when" id="invoice-when-1"></p>
+      <textarea class="copybox" id="invoice-email-1" rows="12" readonly aria-label="Polite reminder email three days before the due date"></textarea>
+      <p class="copy-status" id="invoice-copy-1" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>2. Short note — on the due date</h3>
+        <button class="btn ghost" type="button" data-copy="invoice-email-2" data-status="invoice-copy-2">Copy email</button>
+      </div>
+      <p class="when" id="invoice-when-2"></p>
+      <textarea class="copybox" id="invoice-email-2" rows="11" readonly aria-label="Short reminder email on the due date"></textarea>
+      <p class="copy-status" id="invoice-copy-2" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>3. Firm but polite note — one day after the due date</h3>
+        <button class="btn ghost" type="button" data-copy="invoice-email-3" data-status="invoice-copy-3">Copy email</button>
+      </div>
+      <p class="when" id="invoice-when-3"></p>
+      <textarea class="copybox" id="invoice-email-3" rows="12" readonly aria-label="Firm but polite reminder email one day after the due date"></textarea>
+      <p class="copy-status" id="invoice-copy-3" role="status"></p>
+    </article>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to send these for you every month? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Invoice Chaser</strong> — €79 a month, plus VAT and handling fees.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Type the customer name, invoice number and the amount. Pick the currency. Type the amount in numbers, like 1250.50.</li>
+      <li>Type the due date as day/month/year, like 15/01/2027, or as 2027-01-15. Type the work in a few words.</li>
+      <li>Pick Friendly or Formal. Your business name is already filled in as Biz Lift AI Solutions. Change it if you need to.</li>
+      <li>Press <strong>Write my three emails</strong>. You get a polite reminder for three days before the due date, a short note for the due date, and a firm but polite note for one day after.</li>
+      <li>Press <strong>Copy email</strong> on any email, then paste it into your own email app. Copy does not send anything.</li>
+      <li>If you want Biz Lift to send these for you every month, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>The paid service is <strong>Invoice Chaser</strong>: €79 a month, plus VAT and handling fees. The tool writes the words. Your own email app sends them.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../quote-follow-up-writer/index.html">Quote Follow-Up Writer</a>
+      <a class="btn ghost" href="../google-listing-health-check/index.html">Google Listing Health Check</a>
+      <a class="btn ghost" href="../review-reply-writer/index.html">Review Reply Writer</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "invoice-reminder-writer";
+  var DEFAULT_SENDER = "Biz Lift AI Solutions";
+  var form = document.getElementById("invoice-form");
+  var writeBtn = document.getElementById("write-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formError = document.getElementById("form-error");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+  var leadForm = document.getElementById("lead-form");
+  var leadEmail = document.getElementById("lead-email");
+  var leadBtn = document.getElementById("lead-btn");
+  var leadMsg = document.getElementById("lead-msg");
+  var FIELDS = ["customer-name", "invoice-number", "amount", "currency", "due-date", "work", "tone", "sender"];
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+
+  function setBusy(btn, busy, label) {
+    btn.disabled = busy;
+    btn.textContent = busy ? label : btn.getAttribute("data-label");
+  }
+  writeBtn.setAttribute("data-label", writeBtn.textContent);
+  leadBtn.setAttribute("data-label", leadBtn.textContent);
+
+  function showError(text, fieldId) {
+    formError.textContent = text;
+    if (fieldId) { byId(fieldId).focus(); }
+  }
+
+  function resetMessages() {
+    formError.textContent = "";
+    refusal.classList.add("hidden");
+    leadMsg.textContent = "";
+    leadMsg.className = "lead-msg";
+  }
+
+  function buildEmails(v) {
+    var name = v.name;
+    var inv = v.invoice;
+    var work = v.work;
+    var amount = v.amount;
+    var due = v.dueText;
+    var sender = v.sender;
+    var friendly = v.tone === "friendly";
+    var greet = friendly ? "Hi " + name + "," : "Dear " + name + ",";
+    var close = friendly ? "Kind regards,\n" + sender : "Yours sincerely,\n" + sender;
+    var subject, body1, body2, body3;
+
+    if (friendly) {
+      subject = "Friendly reminder: invoice " + inv + " due " + due;
+      body1 = "I hope you are well. This is a friendly reminder that invoice " + inv + " for " + work + ", for " + amount + ", is due on " + due + ", which is three days from today. If you have already sent payment, thank you, and please ignore this note. If you have any questions, just reply to this email.";
+      body2 = "This is a short note to remind you that invoice " + inv + " for " + work + ", for " + amount + ", is due today, " + due + ". If payment is already on its way, thank you. If you need a copy of the invoice or have a question, just reply to this email.";
+      body3 = "I am writing about invoice " + inv + " for " + work + ", for " + amount + ", which was due on " + due + ". I have not yet received payment, and the invoice is now one day overdue. Please arrange payment today, or reply to let me know when it will be paid. If there is a problem with the invoice, please tell me so we can sort it out.";
+    } else {
+      subject = "Payment reminder: invoice " + inv + " due " + due;
+      body1 = "I hope this message finds you well. I am writing to remind you that invoice " + inv + " for " + work + ", for " + amount + ", is due on " + due + ", three days from today. If payment has already been made, please accept my thanks and disregard this note. If you have any questions, please reply to this email.";
+      body2 = "This is a short reminder that invoice " + inv + " for " + work + ", for " + amount + ", is due today, " + due + ". If payment has already been sent, thank you. If you require a copy of the invoice or have any questions, please reply to this email.";
+      body3 = "I am writing regarding invoice " + inv + " for " + work + ", for " + amount + ", which was due on " + due + ". Payment has not yet been received, and the invoice is now one day overdue. Please arrange payment today, or reply to confirm when payment will be made. If there is an issue with the invoice, please let me know so that we can resolve it.";
+    }
+
+    var subject2 = friendly ? "Invoice " + inv + " is due today" : "Invoice " + inv + " due today";
+    var subject3 = "Overdue invoice " + inv + ": " + amount;
+    return [
+      "Subject: " + subject + "\n\n" + greet + "\n\n" + body1 + "\n\n" + close,
+      "Subject: " + subject2 + "\n\n" + greet + "\n\n" + body2 + "\n\n" + close,
+      "Subject: " + subject3 + "\n\n" + greet + "\n\n" + body3 + "\n\n" + close
+    ];
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      name: val("customer-name"),
+      invoice: val("invoice-number"),
+      amountRaw: val("amount"),
+      currency: val("currency"),
+      dueRaw: val("due-date"),
+      work: val("work"),
+      tone: val("tone"),
+      sender: val("sender")
+    };
+
+    var guardText = [raw.name, raw.invoice, raw.amountRaw, raw.dueRaw, raw.work, raw.sender].filter(function (x) { return x; }).join("\n");
+    setBusy(writeBtn, true, "Checking…");
+    FT.guardCheck(TOOL, guardText).then(function (check) {
+      if (!check.ok) {
+        setBusy(writeBtn, false);
+        showError(check.error || "The content check could not run. Refresh the page and try again.");
+        results.classList.add("hidden");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(writeBtn, false);
+        refusal.classList.remove("hidden");
+        results.classList.add("hidden");
+        return;
+      }
+
+      var missing = [];
+      if (!raw.name) { missing.push("Customer name"); }
+      if (!raw.invoice) { missing.push("Invoice number"); }
+      if (!raw.amountRaw) { missing.push("Amount"); }
+      if (!raw.currency) { missing.push("Currency"); }
+      if (!raw.dueRaw) { missing.push("Due date"); }
+      if (!raw.work) { missing.push("What the work was"); }
+      if (!raw.tone) { missing.push("Tone"); }
+      if (!raw.sender) { missing.push("Your business name"); }
+      if (missing.length) {
+        setBusy(writeBtn, false);
+        var focusId = !raw.name ? "customer-name" : (!raw.invoice ? "invoice-number" : (!raw.amountRaw ? "amount" : (!raw.dueRaw ? "due-date" : (!raw.work ? "work" : "sender"))));
+        showError("Please fill in: " + missing.join(", ") + ".", focusId);
+        results.classList.add("hidden");
+        return;
+      }
+
+      var amountRes = FT.parseAmount(raw.amountRaw, "amount");
+      if (!amountRes.ok) {
+        setBusy(writeBtn, false);
+        showError(amountRes.error, "amount");
+        results.classList.add("hidden");
+        return;
+      }
+      var dateRes = FT.parseDate(raw.dueRaw, "due date");
+      if (!dateRes.ok) {
+        setBusy(writeBtn, false);
+        showError(dateRes.error, "due-date");
+        results.classList.add("hidden");
+        return;
+      }
+
+      var v = {
+        name: FT.titleCaseName(raw.name),
+        invoice: raw.invoice.replace(/\s+/g, " "),
+        work: FT.cleanPhrase(raw.work),
+        amount: FT.formatMoney(amountRes.value, raw.currency),
+        due: dateRes.date,
+        dueText: dateRes.text,
+        tone: raw.tone,
+        sender: FT.cleanBusinessName(raw.sender) || DEFAULT_SENDER
+      };
+      var emails = buildEmails(v);
+      for (var i = 0; i < 3; i++) {
+        byId("invoice-email-" + (i + 1)).value = emails[i];
+        byId("invoice-copy-" + (i + 1)).textContent = "";
+        byId("invoice-copy-" + (i + 1)).className = "copy-status";
+      }
+      byId("invoice-when-1").textContent = "Send on " + FT.formatDate(FT.addDays(v.due, -3)) + " (three days before the due date).";
+      byId("invoice-when-2").textContent = "Send on " + FT.formatDate(v.due) + " (the due date).";
+      byId("invoice-when-3").textContent = "Send on " + FT.formatDate(FT.addDays(v.due, 1)) + " (one day after the due date).";
+      results.classList.remove("hidden");
+      setBusy(writeBtn, false);
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      setBusy(writeBtn, false);
+      showError("The content check could not run. Refresh the page and try again.");
+      results.classList.add("hidden");
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    byId("sender").value = DEFAULT_SENDER;
+    byId("tone").value = "friendly";
+    byId("currency").value = "EUR";
+    resetMessages();
+    results.classList.add("hidden");
+    byId("customer-name").focus();
+  });
+
+  var copyButtons = document.querySelectorAll("[data-copy]");
+  for (var ci = 0; ci < copyButtons.length; ci++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var ta = byId(btn.getAttribute("data-copy"));
+        var st = byId(btn.getAttribute("data-status"));
+        FT.copyFromBox(ta, st);
+      });
+    })(copyButtons[ci]);
+  }
+
+  leadForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    leadMsg.textContent = "";
+    leadMsg.className = "lead-msg";
+    var email = leadEmail.value.trim();
+    if (!email) {
+      leadMsg.classList.add("bad");
+      leadMsg.textContent = "Type your email address first, like this: name@example.com.";
+      leadEmail.focus();
+      return;
+    }
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email) || email.length > 254) {
+      leadMsg.classList.add("bad");
+      leadMsg.textContent = "That email address looks wrong. Type it like this: name@example.com.";
+      leadEmail.focus();
+      return;
+    }
+    setBusy(leadBtn, true, "Saving…");
+    FT.saveLead(TOOL, email).then(function (res) {
+      setBusy(leadBtn, false);
+      if (res.blocked) {
+        refusal.classList.remove("hidden");
+        results.classList.add("hidden");
+        return;
+      }
+      if (res.ok) {
+        leadMsg.classList.add("ok");
+        leadMsg.textContent = res.message || FT.SAVED_MSG;
+        leadEmail.value = "";
+      } else {
+        leadMsg.classList.add("bad");
+        leadMsg.textContent = res.error || "The email could not be saved in this browser on this device. Try again.";
+        leadEmail.focus();
+      }
+    }).catch(function () {
+      setBusy(leadBtn, false);
+      leadMsg.classList.add("bad");
+      leadMsg.textContent = "The email could not be saved in this browser on this device. Refresh the page and try again.";
+    });
+  });
+})();
+</script>
+</body>
+</html>

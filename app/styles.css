@@ -4,11 +4,9 @@
   --line:rgba(212,175,55,.36); --line2:rgba(124,58,237,.55);
   --ok:#8ef0b2; --warn:#ffd27a;
 }
-@font-face{font-family:"Cinzel Decorative";src:url("assets/fonts/CinzelDecorative-900.ttf") format("truetype");font-weight:900;font-display:swap}
-@font-face{font-family:"Cinzel";src:url("assets/fonts/Cinzel-600.ttf") format("truetype");font-weight:600;font-display:swap}
-@font-face{font-family:"Cinzel";src:url("assets/fonts/Cinzel-700.ttf") format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:"EB Garamond";src:url("assets/fonts/EBGaramond-400.ttf") format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:"EB Garamond";src:url("assets/fonts/EBGaramond-600.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Cinzel Decorative";src:/assets/fonts/cinzel-700.woff2 format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Cinzel";src:/assets/fonts/cinzel-700.woff2 format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cinzel";src:/assets/fonts/cinzel-700.woff2 format("woff2");font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -76,6 +74,7 @@ h2{font-family:"Cinzel",Georgia,serif; font-weight:700; font-size:22px; letter-s
 .card-actions{display:flex; flex-wrap:wrap; gap:12px; align-items:stretch; margin-top:2px}
 .card-actions .btn{flex:1 1 150px; width:auto; min-height:58px; font-size:17px}
 .card-actions .buy-btn{flex:1 1 140px; min-height:58px; min-width:120px; margin:0; padding:12px 20px; font-size:19px}
+
 .buy-bar{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:space-between;margin:14px 0 18px;padding:14px 16px;border-radius:16px;border:2px solid var(--gold);background:rgba(124,58,237,.20);box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .buy-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 220px}
 .buy-text strong{font-family:"Cinzel",Georgia,serif;font-size:18px;line-height:1.3;color:var(--gold);overflow-wrap:anywhere}
@@ -83,6 +82,7 @@ h2{font-family:"Cinzel",Georgia,serif; font-weight:700; font-size:22px; letter-s
 .buy-btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;min-width:150px;padding:16px 32px;border-radius:14px;border:2px solid var(--gold);background:var(--purple);color:#fff;font:700 21px "Cinzel",Georgia,serif;letter-spacing:.07em;text-decoration:none;text-align:center;margin:6px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .buy-btn:hover,.buy-btn:focus-visible{filter:brightness(1.15);outline:3px solid var(--gold);outline-offset:3px}
 @media (max-width:560px){.buy-bar{padding:14px 12px;gap:12px}.buy-bar .buy-btn{width:100%;min-height:68px;margin:8px 0 4px}}
+
 .rule{height:1px; border:0; margin:34px auto 0; max-width:560px; background:linear-gradient(90deg,transparent,rgba(212,175,55,.85),transparent)}
 footer{margin-top:20px; text-align:center; color:var(--soft); font-size:15px}
 footer p{margin:6px 0}

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Google Listing Health Check — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="google-listing-health-check"><div class="buy-text"><strong>Digital Check-Up</strong><span>€99 one-off &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="../../offers.html#digital-check-up" aria-label="Buy Digital Check-Up">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>Google Listing Health Check</h1>
+    <p class="sub">A guided check of your Google listing from your own answers. It gives a score out of 100, the top 3 fixes in order, and the exact words to type for each fix. Nothing is sent from this page.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Answer the 12 plain questions, press <strong>Check my listing</strong>, then read your score and copy the words for your top 3 fixes. This is a guided check. It does not look at your real Google listing.</p>
+  <p class="service-line">The paid service for this is <strong>Digital Check-Up</strong>: €99 one-off.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your guided check</h2>
+    <p class="guided-note"><strong>Plain fact:</strong> this tool does not connect to Google and does not look at your real listing. Your score comes only from the answers you choose below.</p>
+    <form id="listing-form" novalidate autocomplete="off">
+      <div class="grid2">
+        <label class="field" for="business-name"><span>Your business name</span>
+          <input id="business-name" name="business-name" type="text" maxlength="200" value="Biz Lift AI Solutions" placeholder="Biz Lift AI Solutions" required>
+          <span class="hint">Used for the exact words in your fixes.</span>
+        </label>
+        <label class="field" for="main-service"><span>Your main service or trade</span>
+          <input id="main-service" name="main-service" type="text" maxlength="200" placeholder="website design" required>
+          <span class="hint">A few plain words, like website design or plumbing.</span>
+        </label>
+        <label class="field" for="town-area" style="grid-column:1 / -1"><span>Town or area you serve</span>
+          <input id="town-area" name="town-area" type="text" maxlength="160" placeholder="Bray, County Wicklow" required>
+          <span class="hint">Type your real town or area, like Bray, County Wicklow.</span>
+        </label>
+      </div>
+
+      <h3 style="margin:8px 0 10px">The 12 questions</h3>
+      <div id="questions"></div>
+
+      <div class="actions">
+        <button class="btn" id="check-btn" type="submit">Check my listing</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your guided listing score</h2>
+    <div class="score-panel">
+      <p class="score-big" id="score-big">0 / 100</p>
+      <p class="score-text"><strong>Guided score from your 12 answers</strong><span id="score-text"></span></p>
+    </div>
+    <p class="guided-note">This is a guided check. It did not look at your real Google listing. Your score comes only from the answers you chose. Words in [square brackets] are blanks for your real details. Replace them before you use the words. The tool does not invent addresses, phone numbers or links.</p>
+    <p class="guided-note" id="fix-intro"></p>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3 id="fix-title-1">1. Fix</h3>
+        <button class="btn ghost" type="button" data-copy="fix-text-1" data-status="fix-copy-1">Copy words</button>
+      </div>
+      <p class="when" id="fix-when-1"></p>
+      <p class="when" id="fix-action-1"></p>
+      <textarea class="copybox" id="fix-text-1" rows="5" readonly aria-label="Exact words to type for fix 1"></textarea>
+      <p class="copy-status" id="fix-copy-1" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3 id="fix-title-2">2. Fix</h3>
+        <button class="btn ghost" type="button" data-copy="fix-text-2" data-status="fix-copy-2">Copy words</button>
+      </div>
+      <p class="when" id="fix-when-2"></p>
+      <p class="when" id="fix-action-2"></p>
+      <textarea class="copybox" id="fix-text-2" rows="5" readonly aria-label="Exact words to type for fix 2"></textarea>
+      <p class="copy-status" id="fix-copy-2" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3 id="fix-title-3">3. Fix</h3>
+        <button class="btn ghost" type="button" data-copy="fix-text-3" data-status="fix-copy-3">Copy words</button>
+      </div>
+      <p class="when" id="fix-when-3"></p>
+      <p class="when" id="fix-action-3"></p>
+      <textarea class="copybox" id="fix-text-3" rows="5" readonly aria-label="Exact words to type for fix 3"></textarea>
+      <p class="copy-status" id="fix-copy-3" role="status"></p>
+    </article>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to do this for you? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Digital Check-Up</strong> — €99 one-off.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Type your business name, main service and the town or area you serve. These are used only to write the exact words for your fixes.</li>
+      <li>Answer all 12 plain questions about your Google listing. Pick <strong>Yes</strong>, <strong>Partly</strong> or <strong>No / not sure</strong> for each one.</li>
+      <li>Press <strong>Check my listing</strong>. You get a score out of 100 from your answers and the top 3 fixes in order.</li>
+      <li>Read the plain line first: this is a guided check. It does not look at your real Google listing, and the score is not a Google score.</li>
+      <li>Press <strong>Copy words</strong> on each fix and paste the words into your Google listing. Replace anything in [square brackets] with your real detail first.</li>
+      <li>If you want Biz Lift to do the check-up for you, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>The paid service is <strong>Digital Check-Up</strong>: €99 one-off. It is one simple review of your website, Google listing and social pages, with the top fixes in plain English.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../review-reply-writer/index.html">Review Reply Writer</a>
+      <a class="btn ghost" href="../review-request-message-builder/index.html">Review Request Message Builder</a>
+      <a class="btn ghost" href="../local-keyword-planner/index.html">Local Keyword Planner</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "google-listing-health-check";
+  var DEFAULT_BIZ = "Biz Lift AI Solutions";
+  var form = document.getElementById("listing-form");
+  var checkBtn = document.getElementById("check-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formMsg = document.getElementById("form-msg");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+
+  var QUESTIONS = [
+    { n: 1, label: "Name", weight: 8,
+      q: "Does your Google listing use your exact business name, as it appears on your sign and website?",
+      action: "Type this exact name in the Name field. Use the same spelling and capitals as your sign and website.",
+      exact: function (v) { return v.biz; } },
+    { n: 2, label: "Address", weight: 9,
+      q: "Does your listing show the full street address where customers can find you?",
+      action: "Type your full address in the Address field. Replace the brackets with your real street and Eircode.",
+      exact: function (v) { return "[house or unit number] [street name], " + v.town + ", [Eircode]"; } },
+    { n: 3, label: "Phone", weight: 8,
+      q: "Does your listing show a phone number that a person answers during working hours?",
+      action: "Type the number a person answers during working hours in the Phone field. Replace the bracket with your real number.",
+      exact: function (v) { return "[your phone number]"; } },
+    { n: 4, label: "Opening hours", weight: 9,
+      q: "Are your opening hours on the listing correct for this week, including any holiday changes?",
+      action: "Type your real hours in the Hours field. Replace the brackets before you save.",
+      exact: function (v) { return "Monday to Friday: [open time] to [close time]\nSaturday: [open time] to [close time] or Closed\nSunday: [open time] to [close time] or Closed"; } },
+    { n: 5, label: "Photos", weight: 10,
+      q: "Have you added at least 10 clear photos to your listing in the last 6 months?",
+      action: "Take and add 10 real photos. Use this exact list to plan them:",
+      exact: function (v) { return "1. " + v.biz + " sign and front door\n2. You or your team at work\n3. A real " + v.service + " job in " + v.town + "\n4. Close-up of your main tool, product or work\n5. A real before and after\n6. Your workspace, van or counter\n7. A finished result, shared with permission\n8. Behind the scenes\n9. A photo that answers a common customer question\n10. Your opening hours on your door or desk"; } },
+    { n: 6, label: "Posts", weight: 8,
+      q: "Have you added a Google post or update in the last 30 days?",
+      action: "Type these words in a new Google post:",
+      exact: function (v) { return "Open this week at " + v.biz + ". Need " + v.service + " in " + v.town + "? Message us for a clear quote."; } },
+    { n: 7, label: "Reviews", weight: 10,
+      q: "Does your listing have at least 10 customer reviews?",
+      action: "Send these exact words to a happy customer. Put your real Google review link in the last bracket first.",
+      exact: function (v) { return "Thank you for choosing " + v.biz + ". If you were happy with our " + v.service + " in " + v.town + ", would you leave us a Google review? Here is the link: [your Google review link]"; } },
+    { n: 8, label: "Replies", weight: 9,
+      q: "Do you reply to every customer review, good or bad, within two working days?",
+      action: "Type this reply under each new review. Change it only if you need to add a real fact.",
+      exact: function (v) { return "Thank you for your review. We read every comment and use it to improve our " + v.service + " in " + v.town + ". If you would like to talk to us directly, please call or email us."; } },
+    { n: 9, label: "Categories", weight: 9,
+      q: "Is the main category on your listing the closest match to your main service?",
+      action: "Search the category list for this service and pick the closest match as the main category. Remove any category that does not match what you really sell.",
+      exact: function (v) { return v.service; } },
+    { n: 10, label: "Description", weight: 7,
+      q: "Does your business description say what you do, where you work and who you help?",
+      action: "Type this in the Description field. Add only real facts that you can stand behind.",
+      exact: function (v) { return v.biz + " provides " + v.service + " in " + v.town + ". Call or message us to ask a question or get a clear quote."; } },
+    { n: 11, label: "Booking link", weight: 7,
+      q: "Does your listing include a booking link, or another link where customers can take the next step?",
+      action: "Add your real booking or order link in the booking or appointment field. These are the words to use around the link in your description:",
+      exact: function (v) { return "To book or order, use this link: [your booking or order link]"; } },
+    { n: 12, label: "Website link", weight: 6,
+      q: "Does your listing link to a website page that loads fast and shows your phone number?",
+      action: "Add your real website link in the Website field. These are the words to use in your description if you need them:",
+      exact: function (v) { return "Visit our website for more about " + v.service + ": [your website link]"; } }
+  ];
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+  function clean(raw) { return String(raw || "").trim().replace(/\s+/g, " "); }
+  function hasLetters(s) { return /[A-Za-z]/.test(s); }
+
+  function buildQuestions() {
+    var box = byId("questions");
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var q = QUESTIONS[i];
+      var fs = document.createElement("fieldset");
+      fs.className = "q";
+      var lg = document.createElement("legend");
+      var num = document.createElement("span");
+      num.className = "q-num";
+      num.textContent = "Question " + q.n + " of 12";
+      lg.appendChild(num);
+      lg.appendChild(document.createTextNode(q.q));
+      fs.appendChild(lg);
+      var row = document.createElement("div");
+      row.className = "radio-row";
+      var opts = [["yes", "Yes"], ["partly", "Partly"], ["no", "No / not sure"]];
+      for (var j = 0; j < opts.length; j++) {
+        var lab = document.createElement("label");
+        var inp = document.createElement("input");
+        inp.type = "radio";
+        inp.name = "q" + q.n;
+        inp.id = "q" + q.n + "-" + opts[j][0];
+        inp.value = opts[j][0];
+        lab.appendChild(inp);
+        lab.appendChild(document.createTextNode(" " + opts[j][1]));
+        row.appendChild(lab);
+      }
+      fs.appendChild(row);
+      box.appendChild(fs);
+    }
+  }
+
+  var checkBtnLabel = checkBtn.textContent;
+  function setBusy(busy) {
+    checkBtn.disabled = busy;
+    checkBtn.textContent = busy ? "Checking…" : checkBtnLabel;
+  }
+  function showPrompt(text, fieldId) {
+    formMsg.textContent = text;
+    if (fieldId) {
+      var el = byId(fieldId);
+      if (el) {
+        if (el.type === "radio") {
+          var fs = el.closest ? el.closest("fieldset") : null;
+          if (fs && fs.scrollIntoView) { fs.scrollIntoView({ block: "center" }); }
+        }
+        el.focus();
+      }
+    }
+  }
+  function resetMessages() {
+    formMsg.textContent = "";
+    refusal.classList.add("hidden");
+  }
+
+  function getAnswers() {
+    var ans = {};
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var q = QUESTIONS[i];
+      var picked = form.querySelector('input[name="q' + q.n + '"]:checked');
+      if (picked) { ans[q.n] = picked.value; }
+    }
+    return ans;
+  }
+
+  function fraction(value) {
+    if (value === "yes") { return 1; }
+    if (value === "partly") { return 0.5; }
+    return 0;
+  }
+  function answerWords(value) {
+    if (value === "yes") { return "Yes"; }
+    if (value === "partly") { return "Partly"; }
+    return "No / not sure";
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      biz: clean(val("business-name")),
+      service: FT.cleanPhrase(val("main-service")),
+      town: FT.cleanPhrase(val("town-area"))
+    };
+    var answers = getAnswers();
+
+    setBusy(true);
+    FT.guardCheck(TOOL, [raw.biz, raw.service, raw.town].join("\n")).then(function (check) {
+      if (!check.ok) {
+        setBusy(false);
+        showPrompt(check.error || "The content check could not run. Refresh the page and try again.");
+        results.classList.add("hidden");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(false);
+        refusal.classList.remove("hidden");
+        results.classList.add("hidden");
+        return;
+      }
+      if (!raw.biz) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name, like Biz Lift AI Solutions.", "business-name"); return; }
+      if (!hasLetters(raw.biz)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name in letters, like Biz Lift AI Solutions.", "business-name"); return; }
+      if (!raw.service) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your main service or trade, like website design or plumbing.", "main-service"); return; }
+      if (!hasLetters(raw.service)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your main service in words, like website design or plumbing.", "main-service"); return; }
+      if (!raw.town) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your town or area, like Bray, County Wicklow.", "town-area"); return; }
+      if (!hasLetters(raw.town)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your town or area in words, like Bray, County Wicklow.", "town-area"); return; }
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var q = QUESTIONS[i];
+        if (!answers[q.n]) {
+          setBusy(false); results.classList.add("hidden");
+          showPrompt("Please answer question " + q.n + " with Yes, Partly, or No / not sure. " + q.q, "q" + q.n + "-yes");
+          return;
+        }
+      }
+
+      var v = { biz: FT.cleanBusinessName(raw.biz) || DEFAULT_BIZ, service: raw.service, town: raw.town };
+      var score = 0;
+      var scored = [];
+      for (var k = 0; k < QUESTIONS.length; k++) {
+        var item = QUESTIONS[k];
+        var a = answers[item.n];
+        var f = fraction(a);
+        score += item.weight * f;
+        scored.push({ q: item, answer: a, frac: f });
+      }
+      score = Math.round(score);
+      scored.sort(function (x, y) {
+        if (x.frac !== y.frac) { return x.frac - y.frac; }
+        if (x.q.weight !== y.q.weight) { return y.q.weight - x.q.weight; }
+        return x.q.n - y.q.n;
+      });
+      var top = scored.slice(0, 3);
+      if (score === 100) {
+        var byN = {};
+        for (var m = 0; m < scored.length; m++) { byN[scored[m].q.n] = scored[m]; }
+        top = [byN[5], byN[7], byN[6]];
+      }
+
+      byId("score-big").textContent = score + " / 100";
+      byId("score-text").textContent = "You chose Yes, Partly or No / not sure for all 12 questions. This score is not from Google.";
+      var anyFix = false;
+      for (var t = 0; t < top.length; t++) { if (top[t].answer !== "yes") { anyFix = true; } }
+      byId("fix-intro").textContent = anyFix
+        ? "Top 3 fixes in order. These come first because of your answers and the weight of each question. Fix them from 1 to 3."
+        : "Your answers say the basics are in place. These are the top 3 to keep strong.";
+
+      for (var n = 0; n < top.length; n++) {
+        var pick = top[n];
+        var idx = n + 1;
+        byId("fix-title-" + idx).textContent = idx + ". " + (pick.answer === "yes" ? "Keep strong: " : "Fix: ") + pick.q.label;
+        byId("fix-when-" + idx).textContent = "Your answer: " + answerWords(pick.answer) + "." + (pick.answer === "yes" ? " No change needed here. Keep it strong." : " This question has a weight of " + pick.q.weight + " in the guided score.");
+        byId("fix-action-" + idx).textContent = pick.q.action;
+        byId("fix-text-" + idx).value = pick.q.exact(v);
+        var st = byId("fix-copy-" + idx);
+        st.textContent = ""; st.className = "copy-status";
+      }
+      results.classList.remove("hidden");
+      FT.fitCopyBoxes(results);
+      setBusy(false);
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      setBusy(false);
+      showPrompt("The content check could not run. Refresh the page and try again.");
+      results.classList.add("hidden");
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    byId("business-name").value = DEFAULT_BIZ;
+    resetMessages();
+    results.classList.add("hidden");
+    byId("main-service").focus();
+  });
+
+  buildQuestions();
+  FT.wireCopyButtons(document);
+  FT.wireLeadForm({ tool: TOOL, formId: "lead-form", emailId: "lead-email", btnId: "lead-btn", msgId: "lead-msg", refusalId: "refusal", resultsId: "results" });
+})();
+</script>
+</body>
+</html>

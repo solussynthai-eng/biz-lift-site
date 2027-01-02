@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Simple Terms and Conditions Starter — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="simple-terms-conditions-starter"><div class="buy-text"><strong>Copywriting</strong><span>from €59 per page &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="../../offers.html#copywriting" aria-label="Buy Copywriting">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>Simple Terms and Conditions Starter</h1>
+    <p class="sub">Tool for plumbers, electricians, builders, cleaners, gardeners and mobile services. Type your business name, town, what your business does, your deposit rule, cancellation rule, payment terms and guarantee in your own words. Get a plain English terms starter in short sections, with a note at the top that a solicitor must check it before use. It never invents a rule or a legal claim. Nothing is sent from this page.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Type your business name, town and what you do. Add your own rules in the boxes, or leave them blank. Press <strong>Write my terms starter</strong>. Copy the draft and ask your solicitor to check it. Nothing is sent from this page.</p>
+  <p class="bad-review-note">Plain note: this is not legal advice. The owner's solicitor must check wording where it applies.</p>
+  <p class="service-line">The paid service for this is <strong>Copywriting</strong>: from €59 per page.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your business and rules</h2>
+    <form id="terms-form" novalidate autocomplete="off">
+      <div class="grid2">
+        <label class="field" for="business-name"><span>Business name</span>
+          <input id="business-name" name="business-name" type="text" maxlength="200" value="Biz Lift AI Solutions" placeholder="Bray Plumbing" required>
+          <span class="hint">Your business name as you want it in the notice, like Bray Plumbing.</span>
+        </label>
+        <label class="field" for="town"><span>Town</span>
+          <input id="town" name="town" type="text" maxlength="80" placeholder="Bray" required>
+          <span class="hint">The town your business is based in, like Bray.</span>
+        </label>
+        <label class="field" for="what-does" style="grid-column:1 / -1"><span>What your business does</span>
+          <textarea id="what-does" name="what-does" rows="2" maxlength="200" placeholder="plumbing repairs and boiler service" required></textarea>
+          <span class="hint">A few plain words, like plumbing repairs and boiler service.</span>
+        </label>
+        <label class="field" for="deposit-rule"><span>Deposit rule (optional)</span>
+          <textarea id="deposit-rule" name="deposit-rule" rows="2" maxlength="300" placeholder="20% deposit when you book"></textarea>
+          <span class="hint">In your own words, like 20% deposit when you book. Leave blank to keep a marked place for it. The tool never invents a rule.</span>
+        </label>
+        <label class="field" for="cancellation-rule"><span>Cancellation rule (optional)</span>
+          <textarea id="cancellation-rule" name="cancellation-rule" rows="2" maxlength="300" placeholder="24 hours notice or the deposit is kept"></textarea>
+          <span class="hint">In your own words, like 24 hours notice or the deposit is kept. Leave blank to keep a marked place for it. The tool never invents a rule.</span>
+        </label>
+        <label class="field" for="payment-terms"><span>Payment terms (optional)</span>
+          <textarea id="payment-terms" name="payment-terms" rows="2" maxlength="300" placeholder="payment is due within 7 days of the invoice"></textarea>
+          <span class="hint">In your own words, like payment is due within 7 days of the invoice. Leave blank to keep a marked place for it. The tool never invents a rule.</span>
+        </label>
+        <label class="field" for="guarantee"><span>Guarantee in your own words (optional)</span>
+          <textarea id="guarantee" name="guarantee" rows="2" maxlength="300" placeholder="we fix any fault at no charge within 12 months"></textarea>
+          <span class="hint">In your own words, like we fix any fault at no charge within 12 months. Leave blank to keep a marked place for it. The tool never invents a rule or a legal claim.</span>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="write-btn" type="submit">Write my terms starter</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your terms and conditions starter</h2>
+    <p class="draft-note" id="draft-note">Draft starter — your solicitor must check this before you use it. This is not legal advice.</p>
+    <p class="guided-note" id="results-note">This draft uses only the details you typed. Rules you left blank are marked in square brackets for you to fill in. The tool never invents a rule or a legal claim. Your solicitor must check the wording before you use it.</p>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>Plain English terms starter</h3>
+        <button class="btn ghost" type="button" data-copy="terms-notice" data-status="terms-notice-status">Copy terms starter</button>
+      </div>
+      <p class="when">Short sections in plain English. Fill in the marked places, then ask your solicitor to check it.</p>
+      <textarea class="copybox" id="terms-notice" rows="20" readonly aria-label="Draft plain English terms and conditions starter"></textarea>
+      <p class="copy-status" id="terms-notice-status" role="status"></p>
+      <p class="guided-note" id="missing-note"></p>
+    </article>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to write clear terms for your business? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Copywriting</strong> — from €59 per page.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Type your business name, like Bray Plumbing.</li>
+      <li>Type your town, like Bray.</li>
+      <li>Type what your business does, like plumbing repairs and boiler service.</li>
+      <li>Type your deposit rule, like 20% deposit when you book. Leave it blank if you do not have one yet. The tool never invents a rule.</li>
+      <li>Type your cancellation rule, like 24 hours notice or the deposit is kept. Leave it blank if you do not have one yet.</li>
+      <li>Type your payment terms, like payment is due within 7 days of the invoice. Leave it blank if you do not have them yet.</li>
+      <li>Type your guarantee in your own words, like we fix any fault at no charge within 12 months. Leave it blank if you do not have one. The tool never invents a rule or a legal claim.</li>
+      <li>Press <strong>Write my terms starter</strong>. You get a plain English terms starter in short sections. Any rule you left blank is marked in square brackets for you to fill in.</li>
+      <li>Press <strong>Copy terms starter</strong>, paste the draft into your own file, fill in the marked places and add your phone number and email address. Copy does not send or publish anything.</li>
+      <li>Your solicitor must check the whole notice before you use it. This is not legal advice.</li>
+      <li>If you want Biz Lift to write clear terms for your business, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>Plain note: this is not legal advice. The owner's solicitor must check wording where it applies. Your solicitor must check the whole notice before you use it.</p>
+    <p>The paid service is <strong>Copywriting</strong>: from €59 per page. It writes clear words for your business.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../business-finder/index.html">Business Finder</a>
+      <a class="btn ghost" href="../invoice-reminder-writer/index.html">Invoice Reminder Writer</a>
+      <a class="btn ghost" href="../quote-follow-up-writer/index.html">Quote Follow-Up Writer</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "simple-terms-conditions-starter";
+  var form = document.getElementById("terms-form");
+  var writeBtn = document.getElementById("write-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formMsg = document.getElementById("form-msg");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+  var writeLabel = writeBtn.textContent;
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+  function clean(raw) { return String(raw || "").trim().replace(/\s+/g, " "); }
+  function hasLetters(s) { return /[A-Za-z]/.test(s); }
+  function hasAlphaNum(s) { return /[A-Za-z0-9]/.test(s); }
+  function setBusy(busy) { writeBtn.disabled = busy; writeBtn.textContent = busy ? "Checking…" : writeLabel; }
+  function showPrompt(text, fieldId) { formMsg.textContent = text; if (fieldId) { byId(fieldId).focus(); } }
+  function resetMessages() { formMsg.textContent = ""; refusal.classList.add("hidden"); }
+
+  var MARK = {
+    deposit: "[Add your deposit rule, or write: no deposit is needed]",
+    cancellation: "[Add your cancellation rule]",
+    payment: "[Add your payment terms, for example when payment is due]",
+    guarantee: "[Add your guarantee in your own words]"
+  };
+  var RULE_LABEL = {
+    deposit: "Deposit rule",
+    cancellation: "Cancellation rule",
+    payment: "Payment terms",
+    guarantee: "Guarantee"
+  };
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      biz: clean(val("business-name")),
+      town: clean(val("town")),
+      does: clean(val("what-does")),
+      deposit: clean(val("deposit-rule")),
+      cancellation: clean(val("cancellation-rule")),
+      payment: clean(val("payment-terms")),
+      guarantee: clean(val("guarantee"))
+    };
+
+    setBusy(true);
+    FT.guardCheck(TOOL, [raw.biz, raw.town, raw.does, raw.deposit, raw.cancellation, raw.payment, raw.guarantee].join("\n")).then(function (check) {
+      if (!check.ok) {
+        setBusy(false); results.classList.add("hidden");
+        showPrompt(check.error || "The content check could not run. Refresh the page and try again.");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(false); refusal.classList.remove("hidden"); results.classList.add("hidden");
+        return;
+      }
+      if (!raw.biz) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name, like Bray Plumbing.", "business-name"); return; }
+      if (!hasLetters(raw.biz) || raw.biz.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name in words, like Bray Plumbing.", "business-name"); return; }
+      if (raw.biz.length > 200) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your business name under 200 letters, like Bray Plumbing.", "business-name"); return; }
+      if (!raw.town) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your town, like Bray.", "town"); return; }
+      if (!hasLetters(raw.town) || raw.town.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your town in words, like Bray.", "town"); return; }
+      if (raw.town.length > 80) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your town under 80 letters, like Bray.", "town"); return; }
+      if (!raw.does) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type what your business does, like plumbing repairs and boiler service.", "what-does"); return; }
+      if (!hasLetters(raw.does) || raw.does.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type what your business does in words, like plumbing repairs and boiler service.", "what-does"); return; }
+      if (raw.does.length > 200) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep what your business does under 200 letters.", "what-does"); return; }
+      if (raw.deposit && (!hasAlphaNum(raw.deposit) || raw.deposit.length < 2)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your deposit rule in a few words, like 20% deposit when you book. Or leave it blank.", "deposit-rule"); return; }
+      if (raw.deposit.length > 300) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your deposit rule under 300 letters, or leave it blank.", "deposit-rule"); return; }
+      if (raw.cancellation && (!hasAlphaNum(raw.cancellation) || raw.cancellation.length < 2)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your cancellation rule in a few words, like 24 hours notice or the deposit is kept. Or leave it blank.", "cancellation-rule"); return; }
+      if (raw.cancellation.length > 300) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your cancellation rule under 300 letters, or leave it blank.", "cancellation-rule"); return; }
+      if (raw.payment && (!hasAlphaNum(raw.payment) || raw.payment.length < 2)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your payment terms in a few words, like payment is due within 7 days of the invoice. Or leave it blank.", "payment-terms"); return; }
+      if (raw.payment.length > 300) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your payment terms under 300 letters, or leave it blank.", "payment-terms"); return; }
+      if (raw.guarantee && (!hasAlphaNum(raw.guarantee) || raw.guarantee.length < 2)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your guarantee in your own words, like we fix any fault at no charge within 12 months. Or leave it blank.", "guarantee"); return; }
+      if (raw.guarantee.length > 300) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your guarantee under 300 letters, or leave it blank.", "guarantee"); return; }
+
+      var biz = FT.cleanBusinessName(raw.biz) || raw.biz;
+      var town = FT.titleCaseName(raw.town) || raw.town;
+      var blanks = [];
+      function rule(key) {
+        var t = raw[key];
+        if (t) { return t; }
+        blanks.push(RULE_LABEL[key]);
+        return MARK[key];
+      }
+      var depositText = rule("deposit");
+      var cancelText = rule("cancellation");
+      var payText = rule("payment");
+      var guarText = rule("guarantee");
+      var draft = [
+        "DRAFT STARTER — Your solicitor must check this before you use it. This is not legal advice.",
+        "",
+        "TERMS AND CONDITIONS — " + biz,
+        "Last updated: [add date]",
+        "",
+        "Who we are",
+        "We are " + biz + ", based in " + town + ". We provide " + raw.does + ".",
+        "",
+        "Deposits",
+        depositText,
+        "",
+        "Cancellations",
+        cancelText,
+        "",
+        "Payment",
+        payText,
+        "",
+        "Guarantee",
+        guarText,
+        "",
+        "Changes",
+        "[Add how you will tell customers about changes to these terms.]",
+        "",
+        "Contact",
+        "You can contact us using the details on your website or in your booking confirmation. [Add your phone number and email address before you publish these terms.]"
+      ].join("\n");
+      byId("terms-notice").value = draft;
+      byId("terms-notice-status").textContent = "";
+      byId("terms-notice-status").className = "copy-status";
+      if (blanks.length) {
+        byId("missing-note").textContent = "Rules you left blank are marked in square brackets: " + blanks.join(", ") + ". Fill them in before you use the notice.";
+      } else {
+        byId("missing-note").textContent = "All rule sections have your words. Your solicitor must still check the whole notice before use.";
+      }
+      results.classList.remove("hidden");
+      FT.fitCopyBoxes(results);
+      setBusy(false);
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      setBusy(false);
+      showPrompt("The content check could not run. Refresh the page and try again.");
+      results.classList.add("hidden");
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    resetMessages();
+    results.classList.add("hidden");
+    byId("town").focus();
+  });
+
+  FT.wireCopyButtons(document);
+  FT.wireLeadForm({ tool: TOOL, formId: "lead-form", emailId: "lead-email", btnId: "lead-btn", msgId: "lead-msg", refusalId: "refusal", resultsId: "results" });
+})();
+</script>
+</body>
+</html>

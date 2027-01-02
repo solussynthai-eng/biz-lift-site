@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Privacy Notice Starter — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="privacy-notice-starter"><div class="buy-text"><strong>Copywriting</strong><span>from €59 per page &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="../../offers.html#copywriting" aria-label="Buy Copywriting">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>Privacy Notice Starter</h1>
+    <p class="sub">Type your business name, address, email, the data you collect and who sees it. Get a plain English privacy notice starter for a small Irish business, in short sections. Your solicitor or accountant must check it before you use it. Nothing is sent from this page.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Fill in your business details, tick the kinds of data you collect, and type who sees it. Press <strong>Build my privacy notice</strong>. Read the draft warning, fill in the blanks, and bring it to your solicitor or accountant before you use it.</p>
+  <p class="service-line">The paid service for this is <strong>Copywriting</strong>: from €59 per page.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your business details</h2>
+    <p class="bad-review-note"><strong>Plain note:</strong> this tool writes a starter only. It is not legal advice. Your solicitor or accountant must check the notice before you use it.</p>
+    <form id="privacy-form" novalidate autocomplete="off" style="margin-top:14px">
+      <div class="grid2">
+        <label class="field" for="business-name"><span>Business name</span>
+          <input id="business-name" name="business-name" type="text" maxlength="200" value="Biz Lift AI Solutions" placeholder="Biz Lift AI Solutions" required>
+        </label>
+        <label class="field" for="email"><span>Business email</span>
+          <input id="email" name="email" type="email" maxlength="254" placeholder="hello@example.ie" required>
+          <span class="hint">The email customers use for privacy questions, like hello@example.ie.</span>
+        </label>
+        <label class="field" for="address" style="grid-column:1 / -1"><span>Business address</span>
+          <input id="address" name="address" type="text" maxlength="300" placeholder="12 Main Street, Bray, County Wicklow" required>
+          <span class="hint">Your real business address, like 12 Main Street, Bray, County Wicklow.</span>
+        </label>
+      </div>
+
+      <fieldset class="q">
+        <legend>What data do you collect? Tick all that apply.</legend>
+        <div class="radio-row" style="flex-direction:column; gap:10px">
+          <label for="data-contact"><input id="data-contact" name="data-contact" type="checkbox"> Contact form (name, email, message)</label>
+          <label for="data-orders"><input id="data-orders" name="data-orders" type="checkbox"> Orders (name, delivery address, order details)</label>
+          <label for="data-payments"><input id="data-payments" name="data-payments" type="checkbox"> Payments (amount, date, payment method)</label>
+          <label for="data-bookings"><input id="data-bookings" name="data-bookings" type="checkbox"> Bookings (name, contact details, date and time)</label>
+          <label for="data-newsletter"><input id="data-newsletter" name="data-newsletter" type="checkbox"> Newsletter (email address, name)</label>
+        </div>
+      </fieldset>
+
+      <label class="field" for="who-sees"><span>Who sees the data?</span>
+        <textarea id="who-sees" name="who-sees" rows="3" maxlength="400" placeholder="me, my accountant, my email provider and my website host" required></textarea>
+        <span class="hint">List the people and companies who can see customer data, like me, my accountant, my email provider and my website host.</span>
+      </label>
+      <div class="actions">
+        <button class="btn" id="write-btn" type="submit">Build my privacy notice</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your privacy notice starter</h2>
+    <div class="draft-box" id="draft-note" role="note">DRAFT STARTER — your solicitor or accountant must check this before you use it.</div>
+    <p class="guided-note">This is a plain English starter for a small Irish business. It is not legal advice. It uses only the details you typed. Fill in every blank in square brackets, then ask your solicitor or accountant to check it before you publish it.</p>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>Privacy notice starter (short sections)</h3>
+        <button class="btn ghost" type="button" data-copy="privacy-notice" data-status="privacy-notice-status">Copy privacy notice</button>
+      </div>
+      <p class="when">Paste this into your website or document, then fill in the blanks and get it checked.</p>
+      <textarea class="copybox" id="privacy-notice" rows="40" readonly aria-label="Privacy notice starter in a copy box"></textarea>
+      <p class="copy-status" id="privacy-notice-status" role="status"></p>
+    </article>
+
+    <div class="bad-review-note">
+      <strong>Before you use it:</strong> this tool does not know your full legal duties. Your solicitor or accountant must check this notice. They should also check how long you keep records, who your real suppliers are and whether you send data outside Ireland or the EU.
+    </div>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to write the rest of your website words? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Copywriting</strong> — from €59 per page.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Type your business name, business email and business address. Your business name is already filled in as Biz Lift AI Solutions. Change it if you need to.</li>
+      <li>Tick every kind of data you collect: contact form, orders, payments, bookings or newsletter. Tick only the ones that are true for your business.</li>
+      <li>Type who sees the data, like yourself, your accountant, your email provider and your website host. The notice uses your words for this.</li>
+      <li>Press <strong>Build my privacy notice</strong>. You get a plain English starter in short sections: who we are, what data we collect, why we use it, who sees it, how long we keep it, your GDPR rights, complaints and changes.</li>
+      <li>Read the draft warning at the top of the notice. It says your solicitor or accountant must check the notice before you use it. It is not legal advice.</li>
+      <li>Fill in the blanks in square brackets, like your retention period and the date. Then ask your solicitor or accountant to check the notice before you publish it.</li>
+      <li>Press <strong>Copy privacy notice</strong>, then paste it into your website or document. Copy does not publish anything.</li>
+      <li>If you want Biz Lift to write the rest of your website words, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>The paid service is <strong>Copywriting</strong>: from €59 per page. It gives you clear words for your website, written for your business.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../missed-call-text-back-writer/index.html">Missed Call Text-Back Writer</a>
+      <a class="btn ghost" href="../appointment-reminder-message-writer/index.html">Appointment Reminder Message Writer</a>
+      <a class="btn ghost" href="../no-show-follow-up-writer/index.html">No-Show Follow-Up Writer</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "privacy-notice-starter";
+  var DEFAULT_BIZ = "Biz Lift AI Solutions";
+  var form = document.getElementById("privacy-form");
+  var writeBtn = document.getElementById("write-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formMsg = document.getElementById("form-msg");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+  var writeLabel = writeBtn.textContent;
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+  function clean(raw) { return String(raw || "").trim().replace(/\s+/g, " "); }
+  function hasLetters(s) { return /[A-Za-z]/.test(s); }
+  function setBusy(busy) {
+    writeBtn.disabled = busy;
+    writeBtn.textContent = busy ? "Checking…" : writeLabel;
+  }
+  function showPrompt(text, fieldId) {
+    formMsg.textContent = text;
+    if (fieldId) { byId(fieldId).focus(); }
+  }
+  function resetMessages() {
+    formMsg.textContent = "";
+    refusal.classList.add("hidden");
+  }
+
+  var DATA = [
+    {
+      id: "data-contact",
+      what: "Contact form details: your name, email address and the message you send us.",
+      why: "To answer your message and help with your question."
+    },
+    {
+      id: "data-orders",
+      what: "Order details: your name, your delivery address and the items you ordered.",
+      why: "To prepare and deliver your order and keep a record of the sale."
+    },
+    {
+      id: "data-payments",
+      what: "Payment records: the amount, date and payment method for each payment.",
+      why: "To take payment, keep records and meet our tax and accounting duties."
+    },
+    {
+      id: "data-bookings",
+      what: "Booking details: your name, contact details, the service you booked and the date and time.",
+      why: "To arrange and manage your booking."
+    },
+    {
+      id: "data-newsletter",
+      what: "Newsletter details: your email address and the name you sign up with.",
+      why: "To send you our newsletter when you ask for it. You can opt out at any time."
+    }
+  ];
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      biz: clean(val("business-name")),
+      address: clean(val("address")),
+      email: val("email").trim(),
+      whoSees: clean(val("who-sees"))
+    };
+    var ticked = [];
+    for (var d = 0; d < DATA.length; d++) {
+      if (byId(DATA[d].id).checked) { ticked.push(DATA[d]); }
+    }
+
+    setBusy(true);
+    FT.guardCheck(TOOL, [raw.biz, raw.address, raw.email, raw.whoSees].join("\n")).then(function (check) {
+      if (!check.ok) {
+        setBusy(false); results.classList.add("hidden");
+        showPrompt(check.error || "The content check could not run. Refresh the page and try again.");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(false); refusal.classList.remove("hidden"); results.classList.add("hidden");
+        return;
+      }
+      if (!raw.biz) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name, like Biz Lift AI Solutions.", "business-name"); return; }
+      if (!hasLetters(raw.biz) || raw.biz.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business name in words, like Biz Lift AI Solutions.", "business-name"); return; }
+      if (raw.biz.length > 200) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your business name under 200 letters, like Biz Lift AI Solutions.", "business-name"); return; }
+      if (!raw.address) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business address, like 12 Main Street, Bray, County Wicklow.", "address"); return; }
+      if (!hasLetters(raw.address) || raw.address.length < 5) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your full business address in words, like 12 Main Street, Bray, County Wicklow.", "address"); return; }
+      if (raw.address.length > 300) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your business address under 300 letters, like 12 Main Street, Bray, County Wicklow.", "address"); return; }
+      if (!raw.email) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business email address, like hello@example.ie.", "email"); return; }
+      if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(raw.email) || raw.email.length > 254) { setBusy(false); results.classList.add("hidden"); showPrompt("That email address looks wrong. Type it like hello@example.ie.", "email"); return; }
+      if (!ticked.length) { setBusy(false); results.classList.add("hidden"); showPrompt("Please tick at least one kind of data you collect, like Contact form or Orders.", "data-contact"); return; }
+      if (!raw.whoSees) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type who sees the data, like yourself, your accountant and your email provider.", "who-sees"); return; }
+      if (!hasLetters(raw.whoSees) || raw.whoSees.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type who sees the data in words, like yourself, your accountant and your email provider.", "who-sees"); return; }
+      if (raw.whoSees.length > 400) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep the who sees it line under 400 letters, like yourself, your accountant and your email provider.", "who-sees"); return; }
+
+      var biz = FT.cleanBusinessName(raw.biz) || DEFAULT_BIZ;
+      var email = raw.email;
+      var whatLines = [], whyLines = [];
+      for (var i = 0; i < ticked.length; i++) {
+        whatLines.push("- " + ticked[i].what);
+        whyLines.push("- " + ticked[i].why);
+      }
+      var whoText = raw.whoSees.replace(/\.+$/, "");
+
+      var notice = [
+        "DRAFT STARTER — your solicitor or accountant must check this before you use it.",
+        "",
+        "PRIVACY NOTICE — " + biz,
+        "Last updated: [add date]",
+        "",
+        "Who we are",
+        "We are " + biz + ". Our address is " + raw.address + ". You can contact us about your personal data by email at " + email + ".",
+        "",
+        "What data we collect",
+        "We collect only these kinds of personal data:",
+        whatLines.join("\n"),
+        "",
+        "Why we use it",
+        whyLines.join("\n"),
+        "We use your personal data only for these reasons.",
+        "",
+        "Who sees it",
+        "Who sees it: " + whoText + ".",
+        "",
+        "How long we keep it",
+        "We keep personal data only as long as we need it for the reasons above or to meet the law. [Add your real retention period here, for example how long you keep orders, bookings and tax records.]",
+        "",
+        "Your GDPR rights",
+        "Under the General Data Protection Regulation (GDPR), you have the right to:",
+        "- ask for a copy of the personal data we hold about you (access)",
+        "- ask us to correct data that is wrong (rectification)",
+        "- ask us to delete your data (erasure)",
+        "- ask us to restrict how we use your data (restriction)",
+        "- object to how we use your data (objection)",
+        "- ask for your data in a portable format (portability)",
+        "- withdraw your consent at any time, where we rely on consent",
+        "To use any of these rights, email us at " + email + ".",
+        "",
+        "Complaints",
+        "If you are not happy with how we use your personal data, please contact us first at " + email + ". You also have the right to complain to the Data Protection Commission (dataprotection.ie), the Irish data protection authority. This notice refers to the General Data Protection Regulation (GDPR) and the Data Protection Commission.",
+        "",
+        "Changes",
+        "We may update this notice from time to time. [Add the date of your next check here, and check the notice when the law or your business changes.]"
+      ].join("\n");
+
+      byId("privacy-notice").value = notice;
+      byId("privacy-notice-status").textContent = "";
+      byId("privacy-notice-status").className = "copy-status";
+
+      results.classList.remove("hidden");
+      FT.fitCopyBoxes(results);
+      setBusy(false);
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      setBusy(false);
+      showPrompt("The content check could not run. Refresh the page and try again.");
+      results.classList.add("hidden");
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    byId("business-name").value = DEFAULT_BIZ;
+    resetMessages();
+    results.classList.add("hidden");
+    byId("address").focus();
+  });
+
+  FT.wireCopyButtons(document);
+  FT.wireLeadForm({ tool: TOOL, formId: "lead-form", emailId: "lead-email", btnId: "lead-btn", msgId: "lead-msg", refusalId: "refusal", resultsId: "results" });
+})();
+</script>
+</body>
+</html>

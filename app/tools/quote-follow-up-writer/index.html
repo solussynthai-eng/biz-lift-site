@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Quote Follow-Up Writer — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="quote-follow-up-writer"><div class="buy-text"><strong>Quote Follower</strong><span>€59 a month &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="../../offers.html#quote-follower" aria-label="Buy Quote Follower">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>Quote Follow-Up Writer</h1>
+    <p class="sub">Write three quote follow-up messages and a four line phone script from your own details. Nothing is sent from this page.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Fill in the boxes, press <strong>Write my follow-ups</strong>, then copy any message or the phone script. Nothing is sent from this page.</p>
+  <p class="service-line">The paid service for this is <strong>Quote Follower</strong>: €59 a month, plus VAT and handling fees.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your quote details</h2>
+    <form id="quote-form" novalidate autocomplete="off">
+      <div class="grid2">
+        <label class="field" for="customer-name"><span>Customer name</span>
+          <input id="customer-name" name="customer-name" type="text" maxlength="400" placeholder="Sean Murphy" required>
+        </label>
+        <label class="field" for="quote-for"><span>What the quote was for</span>
+          <input id="quote-for" name="quote-for" type="text" maxlength="400" placeholder="new shop website" required>
+        </label>
+        <label class="field" for="price"><span>Price (EUR)</span>
+          <input id="price" name="price" type="text" inputmode="decimal" maxlength="40" placeholder="850.00" required>
+          <span class="hint">Type the price in numbers, like 850.00. The result shows it in euro.</span>
+        </label>
+        <label class="field" for="quote-date"><span>Date you sent the quote</span>
+          <input id="quote-date" name="quote-date" type="text" maxlength="40" placeholder="20/12/2026" required>
+          <span class="hint">Use day/month/year, like 20/12/2026, or 2026-12-20.</span>
+        </label>
+        <label class="field" for="tone"><span>Tone</span>
+          <select id="tone" name="tone" required>
+            <option value="friendly" selected>Friendly</option>
+            <option value="formal">Formal</option>
+          </select>
+        </label>
+        <label class="field" for="sender"><span>Your business name</span>
+          <input id="sender" name="sender" type="text" maxlength="300" value="Biz Lift AI Solutions" required>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="write-btn" type="submit">Write my follow-ups</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="error" id="form-error" role="alert"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your three messages</h2>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>1. Friendly follow-up — the next day</h3>
+        <button class="btn ghost" type="button" data-copy="quote-message-1" data-status="quote-copy-1">Copy message</button>
+      </div>
+      <p class="when" id="quote-when-1"></p>
+      <textarea class="copybox" id="quote-message-1" rows="11" readonly aria-label="Friendly follow-up message the next day"></textarea>
+      <p class="copy-status" id="quote-copy-1" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>2. Short check-in — three days later</h3>
+        <button class="btn ghost" type="button" data-copy="quote-message-2" data-status="quote-copy-2">Copy message</button>
+      </div>
+      <p class="when" id="quote-when-2"></p>
+      <textarea class="copybox" id="quote-message-2" rows="10" readonly aria-label="Short check-in message three days later"></textarea>
+      <p class="copy-status" id="quote-copy-2" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>3. Polite note — shall I close your file? (after a week)</h3>
+        <button class="btn ghost" type="button" data-copy="quote-message-3" data-status="quote-copy-3">Copy message</button>
+      </div>
+      <p class="when" id="quote-when-3"></p>
+      <textarea class="copybox" id="quote-message-3" rows="11" readonly aria-label="Polite close your file message after a week"></textarea>
+      <p class="copy-status" id="quote-copy-3" role="status"></p>
+    </article>
+
+    <h2>Your four line phone script</h2>
+    <article class="out-card">
+      <div class="out-head">
+        <h3>Phone script — four lines</h3>
+        <button class="btn ghost" type="button" data-copy="phone-script" data-status="phone-script-status">Copy script</button>
+      </div>
+      <textarea class="copybox" id="phone-script" rows="6" readonly aria-label="Four line phone script"></textarea>
+      <p class="copy-status" id="phone-script-status" role="status"></p>
+    </article>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to send these for you every month? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Quote Follower</strong> — €59 a month, plus VAT and handling fees.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Type the customer name and what the quote was for. Type the price in numbers, like 850.00. The result shows it in euro.</li>
+      <li>Type the date you sent the quote as day/month/year, like 20/12/2026, or as 2026-12-20.</li>
+      <li>Pick Friendly or Formal. Your business name is already filled in as Biz Lift AI Solutions. Change it if you need to.</li>
+      <li>Press <strong>Write my follow-ups</strong>. You get a friendly follow-up for the next day, a short check-in for three days later, and a polite note that asks whether to close the file after a week. You also get a four line phone script.</li>
+      <li>Press <strong>Copy message</strong> or <strong>Copy script</strong>, then paste it into your own email app or read it on the phone. Copy does not send anything.</li>
+      <li>If you want Biz Lift to send these for you every month, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>The paid service is <strong>Quote Follower</strong>: €59 a month, plus VAT and handling fees. The tool writes the words. Your own email app sends them.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../google-listing-health-check/index.html">Google Listing Health Check</a>
+      <a class="btn ghost" href="../review-reply-writer/index.html">Review Reply Writer</a>
+      <a class="btn ghost" href="../review-request-message-builder/index.html">Review Request Message Builder</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "quote-follow-up-writer";
+  var DEFAULT_SENDER = "Biz Lift AI Solutions";
+  var form = document.getElementById("quote-form");
+  var writeBtn = document.getElementById("write-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formError = document.getElementById("form-error");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+  var leadForm = document.getElementById("lead-form");
+  var leadEmail = document.getElementById("lead-email");
+  var leadBtn = document.getElementById("lead-btn");
+  var leadMsg = document.getElementById("lead-msg");
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+
+  function setBusy(btn, busy, label) {
+    btn.disabled = busy;
+    btn.textContent = busy ? label : btn.getAttribute("data-label");
+  }
+  writeBtn.setAttribute("data-label", writeBtn.textContent);
+  leadBtn.setAttribute("data-label", leadBtn.textContent);
+
+  function showError(text, fieldId) {
+    formError.textContent = text;
+    if (fieldId) { byId(fieldId).focus(); }
+  }
+
+  function resetMessages() {
+    formError.textContent = "";
+    refusal.classList.add("hidden");
+    leadMsg.textContent = "";
+    leadMsg.className = "lead-msg";
+  }
+
+  function buildMessages(v) {
+    var name = v.name;
+    var work = v.work;
+    var price = v.price;
+    var sent = v.sentText;
+    var sender = v.sender;
+    var friendly = v.tone === "friendly";
+    var greet = friendly ? "Hi " + name + "," : "Dear " + name + ",";
+    var close = friendly ? "Kind regards,\n" + sender : "Yours sincerely,\n" + sender;
+    var m1, m2, m3, phone;
+
+    if (friendly) {
+      m1 = "Subject: Following up on your quote for " + work + "\n\n" + greet + "\n\nI hope you are well. I sent you a quote yesterday, on " + sent + ", for " + work + ", with a price of " + price + ". I wanted to make sure you received it and to see if you have any questions. Just reply to this message and I will be happy to help.\n\n" + close;
+      m2 = "Subject: Checking in on your quote for " + work + "\n\n" + greet + "\n\nIt has been three days since I sent your quote on " + sent + " for " + work + ", with a price of " + price + ". Have you had a chance to look it over? If anything is unclear, or you would like to change any part of it, just reply and let me know.\n\n" + close;
+      m3 = "Subject: Shall I close your file? Quote for " + work + "\n\n" + greet + "\n\nIt has now been a week since I sent your quote on " + sent + " for " + work + ", with a price of " + price + ". Are you happy for me to go ahead, or would you prefer that I close your file for now? There is no pressure at all. Just reply and tell me what suits you.\n\n" + close;
+      phone = "Hi " + name + ", this is " + sender + " calling about the quote I sent you on " + sent + " for " + work + ", with a price of " + price + ".\nI wanted to check if you have had a chance to look it over and if you have any questions.\nIf you are ready to go ahead, I can get everything started for you.\nIf now is not the right time, just let me know and I will close your file for now. Thanks for your time.";
+    } else {
+      m1 = "Subject: Follow-up on your quote for " + work + "\n\n" + greet + "\n\nI hope this message finds you well. I sent you a quote yesterday, on " + sent + ", for " + work + ", with a price of " + price + ". I am writing to confirm that you received it and to offer my help with any questions you may have. Please reply to this message and I will be glad to assist.\n\n" + close;
+      m2 = "Subject: Check-in on your quote for " + work + "\n\n" + greet + "\n\nIt has been three days since I sent your quote on " + sent + " for " + work + ", with a price of " + price + ". Please let me know if you have had a chance to review it, or if you have any questions or would like to discuss any changes.\n\n" + close;
+      m3 = "Subject: Shall I close your file? Quote for " + work + "\n\n" + greet + "\n\nIt has now been a week since I sent your quote on " + sent + " for " + work + ", with a price of " + price + ". Please let me know whether you wish to proceed, or whether I should close your file. If you would like to return to the quote later, I will be happy to reopen it.\n\n" + close;
+      phone = "Hello " + name + ", this is " + sender + " calling about the quote I sent you on " + sent + " for " + work + ", with a price of " + price + ".\nI am calling to check whether you have had a chance to review the quote and whether you have any questions.\nIf you wish to proceed, I can arrange the next steps for you.\nIf now is not the right time, please tell me and I will close your file for now. Thank you for your time.";
+    }
+    return [m1, m2, m3, phone];
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      name: val("customer-name"),
+      work: val("quote-for"),
+      priceRaw: val("price"),
+      dateRaw: val("quote-date"),
+      tone: val("tone"),
+      sender: val("sender")
+    };
+
+    var guardText = [raw.name, raw.work, raw.priceRaw, raw.dateRaw, raw.sender].filter(function (x) { return x; }).join("\n");
+    setBusy(writeBtn, true, "Checking…");
+    FT.guardCheck(TOOL, guardText).then(function (check) {
+      if (!check.ok) {
+        setBusy(writeBtn, false);
+        showError(check.error || "The content check could not run. Refresh the page and try again.");
+        results.classList.add("hidden");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(writeBtn, false);
+        refusal.classList.remove("hidden");
+        results.classList.add("hidden");
+        return;
+      }
+
+      var missing = [];
+      if (!raw.name) { missing.push("Customer name"); }
+      if (!raw.work) { missing.push("What the quote was for"); }
+      if (!raw.priceRaw) { missing.push("Price"); }
+      if (!raw.dateRaw) { missing.push("Date you sent the quote"); }
+      if (!raw.tone) { missing.push("Tone"); }
+      if (!raw.sender) { missing.push("Your business name"); }
+      if (missing.length) {
+        setBusy(writeBtn, false);
+        var focusId = !raw.name ? "customer-name" : (!raw.work ? "quote-for" : (!raw.priceRaw ? "price" : (!raw.dateRaw ? "quote-date" : "sender")));
+        showError("Please fill in: " + missing.join(", ") + ".", focusId);
+        results.classList.add("hidden");
+        return;
+      }
+
+      var priceRes = FT.parseAmount(raw.priceRaw, "price");
+      if (!priceRes.ok) {
+        setBusy(writeBtn, false);
+        showError(priceRes.error, "price");
+        results.classList.add("hidden");
+        return;
+      }
+      var dateRes = FT.parseDate(raw.dateRaw, "quote date");
+      if (!dateRes.ok) {
+        setBusy(writeBtn, false);
+        showError(dateRes.error, "quote-date");
+        results.classList.add("hidden");
+        return;
+      }
+
+      var v = {
+        name: FT.titleCaseName(raw.name),
+        work: FT.cleanPhrase(raw.work),
+        price: FT.formatMoney(priceRes.value, "EUR"),
+        sent: dateRes.date,
+        sentText: dateRes.text,
+        tone: raw.tone,
+        sender: FT.cleanBusinessName(raw.sender) || DEFAULT_SENDER
+      };
+      var built = buildMessages(v);
+      for (var i = 0; i < 3; i++) {
+        byId("quote-message-" + (i + 1)).value = built[i];
+        byId("quote-copy-" + (i + 1)).textContent = "";
+        byId("quote-copy-" + (i + 1)).className = "copy-status";
+      }
+      byId("phone-script").value = built[3];
+      byId("phone-script-status").textContent = "";
+      byId("phone-script-status").className = "copy-status";
+      byId("quote-when-1").textContent = "Send on " + FT.formatDate(FT.addDays(v.sent, 1)) + " (the next day).";
+      byId("quote-when-2").textContent = "Send on " + FT.formatDate(FT.addDays(v.sent, 3)) + " (three days later).";
+      byId("quote-when-3").textContent = "Send on " + FT.formatDate(FT.addDays(v.sent, 7)) + " (after a week).";
+      results.classList.remove("hidden");
+      setBusy(writeBtn, false);
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      setBusy(writeBtn, false);
+      showError("The content check could not run. Refresh the page and try again.");
+      results.classList.add("hidden");
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    byId("sender").value = DEFAULT_SENDER;
+    byId("tone").value = "friendly";
+    resetMessages();
+    results.classList.add("hidden");
+    byId("customer-name").focus();
+  });
+
+  var copyButtons = document.querySelectorAll("[data-copy]");
+  for (var ci = 0; ci < copyButtons.length; ci++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var ta = byId(btn.getAttribute("data-copy"));
+        var st = byId(btn.getAttribute("data-status"));
+        FT.copyFromBox(ta, st);
+      });
+    })(copyButtons[ci]);
+  }
+
+  leadForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    leadMsg.textContent = "";
+    leadMsg.className = "lead-msg";
+    var email = leadEmail.value.trim();
+    if (!email) {
+      leadMsg.classList.add("bad");
+      leadMsg.textContent = "Type your email address first, like this: name@example.com.";
+      leadEmail.focus();
+      return;
+    }
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email) || email.length > 254) {
+      leadMsg.classList.add("bad");
+      leadMsg.textContent = "That email address looks wrong. Type it like this: name@example.com.";
+      leadEmail.focus();
+      return;
+    }
+    setBusy(leadBtn, true, "Saving…");
+    FT.saveLead(TOOL, email).then(function (res) {
+      setBusy(leadBtn, false);
+      if (res.blocked) {
+        refusal.classList.remove("hidden");
+        results.classList.add("hidden");
+        return;
+      }
+      if (res.ok) {
+        leadMsg.classList.add("ok");
+        leadMsg.textContent = res.message || FT.SAVED_MSG;
+        leadEmail.value = "";
+      } else {
+        leadMsg.classList.add("bad");
+        leadMsg.textContent = res.error || "The email could not be saved in this browser on this device. Try again.";
+        leadEmail.focus();
+      }
+    }).catch(function () {
+      setBusy(leadBtn, false);
+      leadMsg.classList.add("bad");
+      leadMsg.textContent = "The email could not be saved in this browser on this device. Refresh the page and try again.";
+    });
+  });
+})();
+</script>
+</body>
+</html>

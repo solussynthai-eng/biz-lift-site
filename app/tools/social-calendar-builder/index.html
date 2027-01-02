@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>30-Day Social Calendar Builder — Biz Lift AI Solutions</title>
+<link rel="stylesheet" href="../shared/bizlift-tools.css">
+<link rel="icon" href="/assets/logo-180.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html">← Back to the hub</a>
+    <span style="font-size:16px;color:#b9a986">Runs in your browser. Nothing is sent.</span>
+  </div>
+  <div class="strip" role="status"><span class="flag">Biz Lift AI Solutions</span><span>Works in your browser</span><span>No install needed</span></div>
+<div class="buy-bar" data-buy-tool="social-calendar-builder"><div class="buy-text"><strong>Social Content Calendar</strong><span>€79 one-off &middot; plus VAT and handling fees</span></div><a class="buy-btn" href="../../offers.html#social-calendar" aria-label="Buy Social Content Calendar">Buy</a></div>
+
+  <header>
+    <img class="brand-logo" src="/assets/logo.png" width="210" height="210" alt="Biz Lift AI Solutions — neon rising arrow logo">
+    <h1>30-Day Social Calendar Builder</h1>
+    <p class="sub">Type your business type, town, what you sell and two things you want more of. Get a 30 day calendar with one line per day: the day number, the post idea and the hook line to start the post. Nothing is published from this page.</p>
+  </header>
+
+  <p class="howto"><strong>How to use:</strong> Fill in the boxes, press <strong>Build my 30-day calendar</strong>, then copy the whole calendar or one week. Nothing is posted or sent from this page.</p>
+  <p class="service-line">The paid service for this is <strong>Social Content Calendar</strong>: €79 one-off.</p>
+
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Your business details</h2>
+    <form id="calendar-form" novalidate autocomplete="off">
+      <div class="grid2">
+        <label class="field" for="business-type"><span>Business type</span>
+          <input id="business-type" name="business-type" type="text" maxlength="100" placeholder="hair salon" required>
+          <span class="hint">A few plain words, like hair salon or plumbing.</span>
+        </label>
+        <label class="field" for="town"><span>Town</span>
+          <input id="town" name="town" type="text" maxlength="80" placeholder="Bray" required>
+        </label>
+        <label class="field" for="what-sell" style="grid-column:1 / -1"><span>What you sell</span>
+          <input id="what-sell" name="what-sell" type="text" maxlength="300" placeholder="hair cuts and colour" required>
+          <span class="hint">A few plain words, like hair cuts and colour or boiler repair.</span>
+        </label>
+        <label class="field" for="goal-one"><span>One thing you want more of</span>
+          <input id="goal-one" name="goal-one" type="text" maxlength="120" placeholder="bookings" required>
+          <span class="hint">A few words, like bookings or repeat customers.</span>
+        </label>
+        <label class="field" for="goal-two"><span>A second thing you want more of</span>
+          <input id="goal-two" name="goal-two" type="text" maxlength="120" placeholder="repeat customers" required>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="write-btn" type="submit">Build my 30-day calendar</button>
+        <button class="btn ghost" id="clear-btn" type="button">Clear</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <div class="refusal hidden" id="refusal" role="alert">Your account is cancelled because it broke the content rules. No refund is due.</div>
+    </form>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Your 30-day calendar</h2>
+    <p class="guided-note">One line per day. Every line is built only from your words: business type, town, what you sell, and your two goals. The calendar does not invent prices, offers, customer stories or results. Add real photos and real details when you make each post. Nothing is posted from this page.</p>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>Whole calendar — 30 days</h3>
+        <button class="btn ghost" type="button" data-copy="calendar-all" data-status="cal-copy-all">Copy whole calendar</button>
+      </div>
+      <p class="when" id="calendar-when-all"></p>
+      <textarea class="copybox" id="calendar-all" rows="30" readonly aria-label="Whole 30 day social calendar"></textarea>
+      <p class="copy-status" id="cal-copy-all" role="status"></p>
+    </article>
+
+    <article class="out-card">
+      <div class="out-head">
+        <h3>One week — Days 1 to 7</h3>
+        <button class="btn ghost" type="button" data-copy="calendar-week" data-status="cal-copy-week">Copy one week</button>
+      </div>
+      <p class="when">Use this to plan and schedule your first week.</p>
+      <textarea class="copybox" id="calendar-week" rows="8" readonly aria-label="One week social calendar, days 1 to 7"></textarea>
+      <p class="copy-status" id="cal-copy-week" role="status"></p>
+    </article>
+
+    <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+      <p class="checkup-line" id="checkup-title">Want Biz Lift to plan and make your posts for you? Ask for your written check-up.</p>
+      <p class="service-line">Paid service: <strong>Social Content Calendar</strong> — €79 one-off.</p>
+      <form class="lead-form" id="lead-form" novalidate autocomplete="off">
+        <div class="field">
+          <label class="lead-label" for="lead-email">Your email address</label>
+          <div class="lead-row">
+            <input id="lead-email" name="lead-email" type="email" maxlength="254" placeholder="name@example.com" required>
+            <button class="btn" id="lead-btn" type="submit">Save my email</button>
+          </div>
+        </div>
+        <p class="lead-note">We ask for your email only so Biz Lift can reply from hello@bizliftaisolutions.ie when the mailbox is live. It is saved in this browser on this device and is not sent anywhere.</p>
+        <p class="lead-msg" id="lead-msg" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section class="card guide" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Guide: how to use this tool</h2>
+    <ol>
+      <li>Type your business type, like hair salon or plumbing. Type your town, like Bray.</li>
+      <li>Type what you sell in a few plain words, like hair cuts and colour. Type two things you want more of, like bookings and repeat customers.</li>
+      <li>Press <strong>Build my 30-day calendar</strong>. You get 30 lines, one for each day. Each line has the day number, the post idea and the hook line to start the post.</li>
+      <li>Press <strong>Copy whole calendar</strong> to copy all 30 days, or <strong>Copy one week</strong> to copy Days 1 to 7. Copy does not publish anything.</li>
+      <li>Use only real photos, real prices and real stories when you make each post. The calendar gives you ideas and opening lines. It does not invent facts about your business.</li>
+      <li>If you want Biz Lift to plan and make your posts for you, type your email in the email box and press <strong>Save my email</strong>. Only your email address is saved in this browser on this device. Nothing is sent.</li>
+    </ol>
+    <p>The paid service is <strong>Social Content Calendar</strong>: €79 one-off. It is a clear 30-day plan that says what to post, where and when.</p>
+    <p><a href="GUIDE.html">Open the full guide</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+    <p class="rule-line">For lawful business use only. No illicit content or inappropriate behaviour. Your account will be cancelled because it broke the content rules. No refund is due. If a text is blocked, the page shows the refusal and writes the date and time to a local log. The words you typed are not saved in the log.</p>
+  </section>
+
+  <section class="card next-tools" aria-labelledby="next-title">
+    <h2 id="next-title">Next tool</h2>
+    <p>Try another tool. Each one runs in this browser.</p>
+    <div class="next-grid">
+      <a class="btn ghost" href="../quote-calculator/index.html">Quote Calculator</a>
+      <a class="btn ghost" href="../google-ad-headline-builder/index.html">Google Ad Headline Builder</a>
+      <a class="btn ghost" href="../customer-faq-builder/index.html">Customer FAQ Builder</a>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p class="trust">Biz Lift AI Solutions runs its own business on these tools every day, and tests every release on 20 test computers before it reaches a customer.</p>
+    <p>Biz Lift AI Solutions &middot; 00353 0868212867 &middot; hello@bizliftaisolutions.ie &middot; Bray, County Wicklow, Ireland</p>
+    <p class="svc-terms-line">For lawful business use only. No illicit content or inappropriate behaviour allowed. Your account will be cancelled, no exceptions, with no refund.</p>
+    <p class="svc-terms-line"><a href="../../terms.html">Terms and content rules</a> &middot; <a href="../../index.html">Back to the hub</a></p>
+  </footer>
+</div>
+
+<script src="../shared/content-guard.js"></script>
+<script src="../shared/bizlift-tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FT = window.BizLiftFreeTools;
+  var TOOL = "social-calendar-builder";
+  var form = document.getElementById("calendar-form");
+  var writeBtn = document.getElementById("write-btn");
+  var clearBtn = document.getElementById("clear-btn");
+  var formMsg = document.getElementById("form-msg");
+  var refusal = document.getElementById("refusal");
+  var results = document.getElementById("results");
+  var writeLabel = writeBtn.textContent;
+
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return (byId(id).value || "").trim(); }
+  function clean(raw) { return String(raw || "").trim().replace(/\s+/g, " "); }
+  function hasLetters(s) { return /[A-Za-z]/.test(s); }
+  function setBusy(busy) {
+    writeBtn.disabled = busy;
+    writeBtn.textContent = busy ? "Checking…" : writeLabel;
+  }
+  function showPrompt(text, fieldId) {
+    formMsg.textContent = text;
+    if (fieldId) { byId(fieldId).focus(); }
+  }
+  function resetMessages() {
+    formMsg.textContent = "";
+    refusal.classList.add("hidden");
+  }
+  function goalNoun(raw) {
+    return clean(raw).toLowerCase().replace(/^(?:we want |i want |to get |get |have |more of |more )+/i, "").replace(/^more\s+/i, "");
+  }
+
+  function buildCalendar(v) {
+    var type = v.type, town = v.town, sell = v.sell, g1 = v.g1, g2 = v.g2;
+    var items = [
+      { idea: "Introduce what you offer: " + sell + " in " + town + ".", hook: "Looking for " + sell + " in " + town + "? Here is what we do." },
+      { idea: "Show one real behind-the-scenes step of your " + type + " work.", hook: "Here is what happens behind the scenes at our " + town + " " + type + "." },
+      { idea: "Share three things to check before you choose " + sell + " in " + town + ".", hook: "Before you book " + sell + " in " + town + ", check these three things." },
+      { idea: "Share one practical tip about " + sell + ".", hook: "One quick tip if you are thinking about " + sell + " in " + town + "." },
+      { idea: "Show the next step a customer takes to get more " + g1 + ".", hook: "Want more " + g1 + "? Here is the next step." },
+      { idea: "Talk about the value of more " + g2 + " for your " + town + " " + type + ".", hook: "Here is why we want more " + g2 + " and how you can help." },
+      { idea: "Answer one question you often hear about " + sell + ".", hook: "You asked about " + sell + " in " + town + ". Here is the answer." },
+      { idea: "Point out one common mistake people make with " + sell + ".", hook: "Avoid this common mistake when you choose " + sell + " in " + town + "." },
+      { idea: "Post a real before-and-after photo from a recent " + sell + " job, only with permission.", hook: "Before and after: a real " + sell + " job in " + town + "." },
+      { idea: "Introduce yourself or one team member and what you do.", hook: "Meet the people behind our " + town + " " + type + "." },
+      { idea: "Spotlight one part of what you sell: " + sell + ".", hook: "Let us look closer at " + sell + "." },
+      { idea: "Mention one real detail about " + town + " that you like.", hook: "We are proud to work in " + town + ". Here is what we love about it." },
+      { idea: "Ask your followers one question about " + sell + ".", hook: "Quick question for " + town + ": what do you look for when you choose " + sell + "?" },
+      { idea: "Explain the simple steps from first message to finished job.", hook: "Here is how it works when you book " + sell + " with us in " + town + "." },
+      { idea: "Share one action you are taking to get more " + g1 + ".", hook: "One thing we are doing to get more " + g1 + " this month." },
+      { idea: "Share one action you are taking to get more " + g2 + ".", hook: "One thing we are doing to get more " + g2 + " this month." },
+      { idea: "Give a short checklist to use before booking " + sell + ".", hook: "Use this quick check before you book " + sell + " in " + town + "." },
+      { idea: "Show the tools or products you use for " + sell + ".", hook: "These are the tools we use for " + sell + " in " + town + "." },
+      { idea: "Share a real piece of customer feedback you received, only with permission.", hook: "We received this feedback from a real customer." },
+      { idea: "Run a simple poll about what customers want next from " + sell + ".", hook: "Help us decide: what should we share more about?" },
+      { idea: "Explain how a customer can ask for a quote or price for " + sell + ".", hook: "Wondering how much " + sell + " costs in " + town + "? Here is how to ask us for a clear quote." },
+      { idea: "Tell customers what to prepare or bring before a visit.", hook: "Before your visit for " + sell + ", here is what to have ready." },
+      { idea: "Post a close-up photo of a real detail from your " + sell + " work.", hook: "Look at the detail in this " + sell + " work." },
+      { idea: "Show your workspace, shop or van and one thing you keep ready.", hook: "A look inside our " + town + " " + type + " workspace." },
+      { idea: "Ask a local question about " + town + ".", hook: "What is your favourite thing about living or working in " + town + "?" },
+      { idea: "Share a real example of what more " + g1 + " looks like for your " + town + " " + type + ".", hook: "This is what more " + g1 + " looks like for a " + town + " " + type + "." },
+      { idea: "Share a real example of what more " + g2 + " looks like for your " + town + " " + type + ".", hook: "This is what more " + g2 + " looks like for us." },
+      { idea: "Clear up one common myth about " + sell + ".", hook: "Let us clear up a common myth about " + sell + "." },
+      { idea: "Share the best question you got this month about " + sell + ".", hook: "You asked, we answered: here is the best question we got this month." },
+      { idea: "Post a clear call to action for " + sell + " in " + town + ".", hook: "Ready for " + sell + " in " + town + "? Here is how to get in touch." }
+    ];
+    var lines = [];
+    for (var i = 0; i < items.length; i++) {
+      lines.push("Day " + (i + 1) + " — Post idea: " + items[i].idea + " | Hook: \"" + items[i].hook + "\"");
+    }
+    return lines;
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resetMessages();
+    var raw = {
+      type: clean(val("business-type")),
+      town: clean(val("town")),
+      sell: FT.cleanPhrase(val("what-sell")),
+      g1: clean(val("goal-one")),
+      g2: clean(val("goal-two"))
+    };
+
+    setBusy(true);
+    FT.guardCheck(TOOL, [raw.type, raw.town, raw.sell, raw.g1, raw.g2].join("\n")).then(function (check) {
+      if (!check.ok) {
+        setBusy(false); results.classList.add("hidden");
+        showPrompt(check.error || "The content check could not run. Refresh the page and try again.");
+        return;
+      }
+      if (check.blocked) {
+        setBusy(false); refusal.classList.remove("hidden"); results.classList.add("hidden");
+        return;
+      }
+      if (!raw.type) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business type, like hair salon or plumbing.", "business-type"); return; }
+      if (!hasLetters(raw.type) || raw.type.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your business type in words, like hair salon or plumbing.", "business-type"); return; }
+      if (raw.type.length > 100) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your business type under 100 letters, like hair salon.", "business-type"); return; }
+      if (!raw.town) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your town, like Bray.", "town"); return; }
+      if (!hasLetters(raw.town) || raw.town.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type your town in words, like Bray.", "town"); return; }
+      if (raw.town.length > 80) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep your town under 80 letters, like Bray.", "town"); return; }
+      if (!raw.sell) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type what you sell, like hair cuts and colour.", "what-sell"); return; }
+      if (!hasLetters(raw.sell) || raw.sell.length < 2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type what you sell in words, like hair cuts and colour.", "what-sell"); return; }
+      if (raw.sell.length > 300) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep what you sell under 300 letters, like hair cuts and colour.", "what-sell"); return; }
+      if (!raw.g1) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type one thing you want more of, like bookings or repeat customers.", "goal-one"); return; }
+      if (!hasLetters(raw.g1) || !goalNoun(raw.g1)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type what you want more of in words, like bookings or repeat customers.", "goal-one"); return; }
+      if (raw.g1.length > 120) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep the first goal under 120 letters, like bookings.", "goal-one"); return; }
+      if (!raw.g2) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type a second thing you want more of, like repeat customers.", "goal-two"); return; }
+      if (!hasLetters(raw.g2) || !goalNoun(raw.g2)) { setBusy(false); results.classList.add("hidden"); showPrompt("Please type what you want more of in words, like repeat customers.", "goal-two"); return; }
+      if (raw.g2.length > 120) { setBusy(false); results.classList.add("hidden"); showPrompt("Please keep the second goal under 120 letters, like repeat customers.", "goal-two"); return; }
+
+      var v = {
+        type: FT.cleanPhrase(raw.type).toLowerCase(),
+        town: FT.titleCaseName(raw.town),
+        sell: raw.sell.toLowerCase(),
+        g1: goalNoun(raw.g1),
+        g2: goalNoun(raw.g2)
+      };
+      var lines = buildCalendar(v);
+      byId("calendar-all").value = lines.join("\n");
+      byId("calendar-week").value = lines.slice(0, 7).join("\n");
+      byId("calendar-when-all").textContent = "30 lines: one post idea and one hook for each day, from Day 1 to Day 30. Goal 1: more " + v.g1 + ". Goal 2: more " + v.g2 + ".";
+      byId("cal-copy-all").textContent = ""; byId("cal-copy-all").className = "copy-status";
+      byId("cal-copy-week").textContent = ""; byId("cal-copy-week").className = "copy-status";
+      results.classList.remove("hidden");
+      FT.fitCopyBoxes(results);
+      setBusy(false);
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      setBusy(false);
+      showPrompt("The content check could not run. Refresh the page and try again.");
+      results.classList.add("hidden");
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    form.reset();
+    resetMessages();
+    results.classList.add("hidden");
+    byId("business-type").focus();
+  });
+
+  FT.wireCopyButtons(document);
+  FT.wireLeadForm({ tool: TOOL, formId: "lead-form", emailId: "lead-email", btnId: "lead-btn", msgId: "lead-msg", refusalId: "refusal", resultsId: "results" });
+})();
+</script>
+</body>
+</html>
