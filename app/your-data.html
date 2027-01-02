@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your data — Biz Lift AI Solutions</title>
+<link rel="icon" href="/assets/logo-180.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="account.css">
+</head>
+<body>
+<div class="wrap account-wrap">
+  <div class="topbar">
+    <div class="brand">
+      <img src="/assets/logo.png" width="72" height="72" alt="Biz Lift AI Solutions logo">
+      <div>
+        <h1>Your data</h1>
+        <p class="tagline">Plain facts about your Biz Lift account</p>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="Page links">
+      <a href="index.html">← Back to the hub</a>
+      <a href="account.html">My account</a>
+    </nav>
+  </div>
+
+  <section class="account-card">
+    <h2>Nobody else can see your account</h2>
+    <p>No other customer can see your details or saved work. No other customer can reach it, even by changing the web address.</p>
+  </section>
+
+  <section class="account-card">
+    <h2>What we keep</h2>
+    <ul>
+      <li>Your name and email address.</li>
+      <li>Your password, stored only as a one-way hash with a random salt. Nobody can read your password, including Biz Lift.</li>
+      <li>What you bought, so your tools can unlock.</li>
+      <li>Any saved work you add in your account, such as your private note.</li>
+      <li>A sign-in session, so you stay signed in until you sign out or the session ends.</li>
+    </ul>
+  </section>
+
+  <section class="account-card">
+    <h2>Where it is kept</h2>
+    <p>Your account records and saved work are kept in a Cloudflare D1 database in Europe (region WEUR), behind a Cloudflare Worker. The sign-in cookie stays on your own device. The account pages are plain files on GitHub Pages.</p>
+    <p>The sign-in cookie is called <strong>bizlift_session</strong>. It is protected from page scripts (HttpOnly), sent only over a secure connection (Secure), and ends after 12 hours or when you sign out.</p>
+  </section>
+
+  <section class="account-card">
+    <h2>How your password is protected</h2>
+    <p>We store a PBKDF2-SHA256 hash with 100,000 rounds and a random salt for each customer. We never store or send your password in plain text. The password check runs on the server, not in the page.</p>
+  </section>
+
+  <section class="account-card" id="delete-card">
+    <h2>How to delete your account</h2>
+    <p>Sign in and enter your password below. This deletes your account, your saved work, your purchases list, your sessions and your buyer-list entry. This cannot be undone.</p>
+    <div id="delete-signed-out">
+      <p><a class="btn ghost" href="signin.html?next=your-data.html">Sign in to delete your account</a></p>
+    </div>
+    <form id="delete-form" class="account-form" novalidate hidden>
+      <label class="field" for="delete-pw"><span>Your password</span>
+        <input id="delete-pw" type="password" autocomplete="current-password" maxlength="200" required>
+      </label>
+      <div class="account-actions">
+        <button id="delete-btn" class="btn" type="submit">Delete my account</button>
+      </div>
+      <p id="delete-msg" class="account-msg" role="alert" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="account-card">
+    <h2>Questions</h2>
+    <p>Email <a href="mailto:hello@bizliftaisolutions.ie">hello@bizliftaisolutions.ie</a> or call <a href="tel:003530868212867">00353 0868212867</a>.</p>
+  </section>
+
+  <hr class="rule">
+  <footer>
+    <p><a href="index.html">Back to the hub</a> &middot; <a href="account.html">My account</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="terms.html">Terms and content rules</a></p>
+  </footer>
+</div>
+<script src="account.js"></script>
+<script>
+(function () {
+  "use strict";
+  var A = window.BizLiftAuth;
+  var signedOut = document.getElementById("delete-signed-out");
+  var form = document.getElementById("delete-form");
+  var msg = document.getElementById("delete-msg");
+  var btn = document.getElementById("delete-btn");
+
+  A.api("/api/me").then(function (r) {
+    if (r.ok) {
+      signedOut.hidden = true;
+      form.hidden = false;
+    }
+  }).catch(function () {});
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var pw = document.getElementById("delete-pw").value;
+    if (!pw) { msg.textContent = "Enter your password."; msg.className = "account-msg error"; return; }
+    btn.disabled = true;
+    msg.textContent = "Deleting your account…";
+    msg.className = "account-msg";
+    A.api("/api/account", { method: "DELETE", body: { password: pw } }).then(function (r) {
+      if (r.ok) {
+        msg.textContent = "Your account and saved work are deleted. Signing you out…";
+        msg.className = "account-msg ok";
+        setTimeout(function () { window.location.href = "index.html"; }, 800);
+      } else {
+        btn.disabled = false;
+        msg.textContent = (r.data && r.data.message) || "Could not delete the account. Try again.";
+        msg.className = "account-msg error";
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      msg.textContent = "Could not reach the account service. Try again.";
+      msg.className = "account-msg error";
+    });
+  });
+})();
+</script>
+</body>
+</html>

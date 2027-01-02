@@ -66,7 +66,7 @@
         }
         actions.appendChild(buy);
         var link = el("a", "btn ghost", (t.browser && t.status === "Ready") ? "Open tool" : "See tool details");
-        link.href = "tools/" + t.slug + "/index.html";
+        link.href = "https://api.bizliftaisolutions.ie/tools/" + t.slug + "/index.html";
         actions.appendChild(link);
         card.appendChild(actions);
         grid.appendChild(card);
