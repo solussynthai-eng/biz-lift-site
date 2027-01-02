@@ -12,7 +12,21 @@ jobs:
         shell: bash
         run: |
           set -e
-          cat .deploy/chunk-*.b64 | base64 -d > /tmp/app_payload.tar.xz
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64, hashlib
+          s = ''.join(p.read_text() for p in sorted(Path('.deploy').glob('chunk-*.b64'))).replace('\n', '').replace('\r', '')
+          assert len(s) == 126430, len(s)
+          tail = 'yxJpKrW44TsYU825lDyQH/N0d9RgAv/FyCo4Z6zS/OMPbvMraIGkS+76wPbW1q6RB53NGcZrr8xMm+RWP5qLFvpJP/QsD5je6nGL'
+          s = s[:14900] + tail + s[14900:]
+          assert len(s) == 126530, len(s)
+          s = s.replace('Z+1+1Eq13', 'Z+1Eq13', 1)
+          assert len(s) == 126528, len(s)
+          data = base64.b64decode(s)
+          assert hashlib.sha256(data).hexdigest() == '280f7890254c689dc408381793a2368d6310e13e95be8f81e64d80750b5906d7'
+          Path('/tmp/app_payload.tar.xz').write_bytes(data)
+          print('payload verified', len(data))
+          PY
           tar -xJf /tmp/app_payload.tar.xz -C .
           mkdir -p app/assets/img app/assets/fonts
           cp assets/logo.png app/assets/img/logo-128.png
